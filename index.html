@@ -289,7 +289,7 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
       </div>
       <div class="box"><h3>规则</h3>
         <div>每人 3 条命，限时 3 分钟。被击出场外扣 1 命并在中央复活；时间到时命多者胜，命相同则百分比低者胜。</div>
-        <div>释放特殊技能会触发大招特写动画（慢动作 + 立绘特写），可在主页关闭。</div>
+        <div>释放特殊技能会触发大招特写动画（慢动作 + 立绘特写），可在主页关闭。七位点心大招形式各异：虾饺向前冲、烧卖原地转、叉烧包跳起下砸、蛋挞焦糖地面蔓延、小笼包汤汁喷泉顶飞、凤爪连段追打、牛河粉火焰旋风卷人。</div>
         <div>连续命中积攒连击与评级（3 连小试牛刀、5 连行云流水、8 连势如破竹、12 连饮茶宗师），超时或被打中则断连清零；大击飞进入慢动作，百分比越高慢得越狠；决胜击飞定格特写，大字「饮茶！」砸出。</div>
       </div>
       <div class="box"><h3>道具</h3>
@@ -350,13 +350,13 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
 /* ================= 数据 ================= */
 var W=1280,H=720;
 var CHARS=[
- {id:"siumai",ult:"蟹籽爆裂",name:"烧卖",tag:"攻守兼备的头牌",power:6,speed:6,weight:6,spec:"dash",specName:"蟹籽冲拳",specDesc:"向前疾冲一拳，突进打击",band:"#e63229",glove:"#e63229"},
- {id:"hargow",ult:"水晶穿刺",name:"虾饺",tag:"晶莹剔透的快攻手",power:5,speed:9,weight:4,spec:"proj",specName:"鲜虾飞弹",specDesc:"射出一只鲜虾，远程骚扰",band:"#0e7c86",glove:"#0e7c86"},
- {id:"chasiu",ult:"叉烧重炮",name:"叉烧包",tag:"皮薄馅靓的重炮",power:8,speed:4,weight:9,spec:"spin",specName:"爆馅旋风",specDesc:"原地旋转，震飞近身敌人",band:"#7a3b12",glove:"#b3541e"},
- {id:"eggtart",ult:"焦糖熔流",name:"蛋挞",tag:"酥香浓郁的投手",power:7,speed:5,weight:7,spec:"proj",specName:"酥皮飞挞",specDesc:"抛出一枚小蛋挞，弧线打击",band:"#c2185b",glove:"#c2185b"},
- {id:"xiaolong",ult:"汤汁喷涌",name:"小笼包",tag:"汤汁四溢的舞者",power:6,speed:7,weight:5,spec:"spin",specName:"蒸汽爆发",specDesc:"喷出滚烫蒸汽，推开周围敌人",band:"#2e7d32",glove:"#2e7d32"},
- {id:"fungzaau",ult:"豉汁连环",name:"凤爪",tag:"豉汁入味的爪王",power:9,speed:6,weight:5,spec:"dash",specName:"豉汁爪击",specDesc:"飞扑爪击，击飞力惊人",band:"#5e35b1",glove:"#5e35b1"},
- {id:"niuhe",ult:"干炒镬气",name:"牛河粉",tag:"镬气十足的炒粉王",power:8,speed:5,weight:8,spec:"spin",specName:"抛镬翻炒",specDesc:"原地翻炒旋转，镬气震飞近身敌人",band:"#e65100",glove:"#e65100"}
+ {id:"siumai",ult:"蟹籽爆裂",name:"烧卖",tag:"攻守兼备的头牌",power:6,speed:6,weight:6,spec:"spin",specName:"蟹籽旋风",specDesc:"原地旋转，蟹籽四散震飞近身敌人",band:"#e63229",glove:"#e63229"},
+ {id:"hargow",ult:"水晶穿刺",name:"虾饺",tag:"晶莹剔透的快攻手",power:5,speed:9,weight:4,spec:"dash",specName:"水晶冲刺",specDesc:"向前疾冲穿刺，突进打击",band:"#0e7c86",glove:"#0e7c86"},
+ {id:"chasiu",ult:"叉烧重炮",name:"叉烧包",tag:"皮薄馅靓的重炮",power:8,speed:4,weight:9,spec:"slam",specName:"叉烧下砸",specDesc:"跳起后重重下砸，落地冲击波击飞敌人",band:"#7a3b12",glove:"#b3541e"},
+ {id:"eggtart",ult:"焦糖熔流",name:"蛋挞",tag:"酥香浓郁的投手",power:7,speed:5,weight:7,spec:"caramel",specName:"焦糖蔓延",specDesc:"焦糖在地面蔓延，持续烫伤封锁走位",band:"#c2185b",glove:"#c2185b"},
+ {id:"xiaolong",ult:"汤汁喷涌",name:"小笼包",tag:"汤汁四溢的舞者",power:6,speed:7,weight:5,spec:"fountain",specName:"汤汁喷泉",specDesc:"前方汤汁喷泉升空，把敌人顶飞",band:"#2e7d32",glove:"#2e7d32"},
+ {id:"fungzaau",ult:"豉汁连环",name:"凤爪",tag:"豉汁入味的爪王",power:9,speed:6,weight:5,spec:"combo",specName:"豉汁连爪",specDesc:"飞扑连段爪击，黏住敌人多段追打",band:"#5e35b1",glove:"#5e35b1"},
+ {id:"niuhe",ult:"干炒镬气",name:"牛河粉",tag:"镬气十足的炒粉王",power:8,speed:5,weight:8,spec:"tornado",specName:"火焰旋风",specDesc:"升空火焰旋风卷起并灼伤敌人",band:"#e65100",glove:"#e65100"}
 ];
 var STAGES=[
  {id:"steamer",name:"竹蒸笼擂台",tag:"茶楼大堂 · 蒸汽缭绕"},
@@ -1582,7 +1582,8 @@ function steamTrail(x,y,n,spread){
 function makeFighter(charIdx,player,x,facing){
  var ch=CHARS[charIdx];
  return {ch:ch,charIdx:charIdx,player:player,x:x,y:300,vx:0,vy:0,facing:facing,
-  percent:0,stocks:3,onGround:false,jumps:2,atkT:0,atkCD:0,specCD:0,spinT:0,dashT:0,
+  percent:0,stocks:3,onGround:false,jumps:2,atkT:0,atkCD:0,specCD:0,spinT:0,dashT:0,spinPhase:0,
+  ultKind:null,ultT:0,ultElapsed:0,ultTick:0,ultHits:0,ultPhase:"",
   block:false,hitstun:0,invuln:0,hitDone:false,runPhase:0,squash:0,flash:0,
   combo:0,comboT:0,comboPop:0,comboBreakT:0,pctPop:0,ko:0,dmgDealt:0,steamer:false,dead:false,respawnT:0,
   aiT:0,aiMove:0,aiJump:false,aiAtk:false,aiSpec:false,aiBlock:false};
@@ -1590,7 +1591,7 @@ function makeFighter(charIdx,player,x,facing){
 function startBattle(){
  G={t:0,timeLeft:180,phase:"count",countT:3.6,lastCount:4,
     fighters:[makeFighter(state.selP1,1,470,1),makeFighter(state.selP2,2,810,-1)],
-    projectiles:[],particles:[],texts:[],items:[],itemT:7,shake:0,hitstop:0,
+    projectiles:[],particles:[],texts:[],items:[],zones:[],itemT:7,shake:0,hitstop:0,
     banner:null,bannerT:0,winner:-1,slowmo:0,slowScale:.35,slowmoCd:0,slowmoFx:0,
     finalBlow:null,lastHitAtt:null,lastHitDef:null,lastHitT:-99,realT:0,
     cutin:null,cutinQueue:[]};
@@ -1611,6 +1612,9 @@ function floatText(x,y,txt,col,size){G.texts.push({x:x,y:y,txt:txt,col:col||"#ff
 function applyHit(att,def,dmg,kb,angleUp){
  if(def.invuln>0||def.dead)return false;
  var blocked=def.block&&def.onGround;
+ if(!blocked&&def.ultKind&&!(def.ultKind==="slam"&&def.ultPhase==="slam")){
+  def.ultKind=null;def.ultT=0;def.ultPhase="";def.spinT=0;
+ }
  var realDmg=blocked?dmg*.18:dmg;
  def.percent=Math.min(999,def.percent+realDmg);
  att.dmgDealt+=realDmg;
@@ -1648,8 +1652,13 @@ function applyHit(att,def,dmg,kb,angleUp){
  }
  return true;
 }
+/* 按指定方向击飞（冲击波/喷泉/旋风等不依赖攻击者朝向） */
+function hitFrom(att,def,dmg,kb,angleUp,dir){
+ var keep=att.facing;att.facing=dir;att.atkFromLeft=dir;
+ var r=applyHit(att,def,dmg,kb,angleUp);att.facing=keep;return r;
+}
 function doAttack(f,foe){
- if(f.atkCD>0||f.hitstun>0||f.block)return;
+ if(f.atkCD>0||f.hitstun>0||f.block||f.ultKind)return;
  if(f.steamer){
   f.steamer=false;f.atkCD=.5;f.atkT=.28;f.hitDone=true;
   G.projectiles.push({x:f.x+f.facing*44,y:f.y-72,vx:f.facing*11.5,vy:-2.4,owner:f,type:"steamer",dmg:11,kb:12.5,r:26,life:2.2,grav:.34,rot:0});
@@ -1677,6 +1686,38 @@ function finishCutin(){
   G.cutin=G.cutinQueue.shift();G.cutin.t=0;sfx("cutin");
  }else G.cutinQueue.length=0;
 }
+function specCooldown(type){
+ return {dash:2.1,spin:2.4,slam:2.7,caramel:4.0,fountain:2.8,combo:2.9,tornado:3.2,proj:1.5}[type]||2.4;
+}
+/* x 处下方最近的平台（大招地面判定用） */
+function groundBelow(x,y){
+ var plats=PLATFORMS[state.stage],best=null;
+ for(var i=0;i<plats.length;i++){var pl=plats[i];
+  if(x>pl.x-12&&x<pl.x+pl.w+12&&pl.y>=y-14&&(!best||pl.y<best.y))best=pl;}
+ return best||plats[0];
+}
+function startUlt(f,kind,dur){
+ f.ultKind=kind;f.ultT=dur;f.ultElapsed=0;f.ultTick=0;f.ultHits=0;f.ultPhase="";
+ f.hitDone=true;f.block=false;
+}
+function endUlt(f){f.ultKind=null;f.ultT=0;f.ultPhase="";}
+/* 叉烧包下砸落地：冲击波判定 */
+function slamLand(f,foe){
+ f.ultPhase="recover";f.ultT=.34;f.vx=0;f.squash=.95;
+ G.shake=Math.max(G.shake,15);sfx("bighit");sfx("release");
+ G.zones.push({type:"wave",x:f.x,y:f.y,t:0,dur:.42,owner:f});
+ burst(f.x,f.y-10,"#ffb37a",30,7.5);
+ burst(f.x,f.y-4,"rgba(255,240,210,.9)",16,4.5);
+ for(var i=0;i<14;i++){
+  var dir=i%2?1:-1;
+  G.particles.push({x:f.x+dir*(20+Math.random()*40),y:f.y-4-Math.random()*8,
+   vx:dir*(5+Math.random()*6),vy:-1-Math.random()*2.4,life:.4+Math.random()*.3,t:0,
+   col:i%3?"#ffcf8a":"rgba(255,255,255,.85)",r:4+Math.random()*5,grav:.1});
+ }
+ if(foe&&!foe.dead&&Math.abs(foe.x-f.x)<178&&Math.abs(foe.y-f.y)<118){
+  hitFrom(f,foe,11+f.ch.power*.55,12.6,.86,foe.x>=f.x?1:-1);
+ }
+}
 function executeSpecial(f,foe,type){
  if(type==="proj"){
   f.atkT=.26;
@@ -1684,23 +1725,175 @@ function executeSpecial(f,foe,type){
   G.projectiles.push({x:f.x+f.facing*46,y:f.y-78,vx:f.facing*(isTart?8.6:12.5),vy:isTart?-4.6:-.4,
    owner:f,type:isTart?"tart":"shrimp",dmg:isTart?9:7,kb:isTart?9.5:7.5,r:19,life:2.4,grav:isTart?.36:.05,rot:0});
   sfx("swing");
- }else if(type==="dash"){
+ }else if(type==="dash"){ /* 虾饺：向前冲 */
   f.dashT=.24;f.hitDone=false;f.atkT=.3;
   f.vx=f.facing*(13+f.ch.speed*.5);if(!f.onGround)f.vy=Math.min(f.vy,-1);
   burst(f.x,f.y-40,"rgba(255,255,255,.9)",10,3);sfx("swing");
- }else{ /* spin */
-  f.spinT=.42;f.hitDone=false;sfx("swing");
-  burst(f.x,f.y-56,f.ch.id==="xiaolong"?"#ffffff":(f.ch.id==="niuhe"?"#ff8a3c":"#ffb37a"),22,5.5);
+ }else if(type==="spin"){ /* 烧卖：原地转 */
+  f.spinT=.42;f.spinPhase=0;f.hitDone=false;sfx("swing");
+  burst(f.x,f.y-56,"#ff9a3c",22,5.5);
+ }else if(type==="slam"){ /* 叉烧包：跳起下砸 */
+  startUlt(f,"slam",1.7);f.ultPhase="rise";f.atkT=.3;
+  f.vy=-16.8;f.vx=f.facing*6.4;f.onGround=false;f.squash=-.6;
+  burst(f.x,f.y,"rgba(255,240,210,.9)",14,3.4);sfx("jump");sfx("swing");
+ }else if(type==="caramel"){ /* 蛋挞：焦糖地面蔓延 */
+  startUlt(f,"caramel",.38);f.atkT=.34;
+  var cx=f.x+f.facing*30,cg=groundBelow(cx,f.y);
+  var maxLen=f.facing>0?(cg.x+cg.w-cx):(cx-cg.x);
+  G.zones.push({type:"caramel",x:cx,y:cg.y,dir:f.facing,t:0,dur:3.1,tick:.28,
+   len:24,maxLen:Math.max(110,Math.min(350,maxLen)),owner:f});
+  if(f.onGround)f.vx=-f.facing*1.2;
+  burst(cx,cg.y-8,"#e8930c",18,4);sfx("swing");
+ }else if(type==="fountain"){ /* 小笼包：汤汁喷泉升空顶飞 */
+  startUlt(f,"fountain",.52);f.atkT=.34;
+  var fx=f.x+f.facing*82,fg=groundBelow(fx,f.y);
+  G.zones.push({type:"fountain",x:fx,y:fg.y,t:0,dur:.85,tick:0,hitDone:false,owner:f});
+  f.vy=Math.min(f.vy,-8.6);f.onGround=false;f.vx=f.facing*1.6;f.squash=-.5;
+  burst(fx,fg.y-10,"#ffd98a",20,5);sfx("swing");
+ }else if(type==="combo"){ /* 凤爪：连段追打 */
+  startUlt(f,"combo",1.0);f.ultTick=.1;f.atkT=.24;
+  f.vx=f.facing*10.6;if(!f.onGround)f.vy=Math.min(f.vy,-2.2);
+  burst(f.x,f.y-52,"#b388ff",14,4);sfx("swing");
+ }else if(type==="tornado"){ /* 牛河粉：升空火焰旋风 */
+  startUlt(f,"tornado",.68);f.spinT=.68;f.spinPhase=0;f.atkT=.3;
+  var tx=f.x+f.facing*96,tg=groundBelow(tx,f.y);
+  G.zones.push({type:"tornado",x:tx,y:tg.y,vx:f.facing*3.1,dir:f.facing,t:0,dur:1.55,
+   tick:.12,hits:0,launched:false,owner:f});
+  f.vy=Math.min(f.vy,-7.2);f.onGround=false;f.vx=0;f.squash=-.5;
+  burst(tx,tg.y-14,"#ff8a3c",24,5.5);sfx("swing");
  }
  floatText(f.x,f.y-146,state.cutin?f.ch.ult:f.ch.specName,"#ffe9a8",state.cutin?27:22);
 }
 function doSpecial(f,foe){
- if(f.specCD>0||f.hitstun>0||f.block||f.dead)return;
+ if(f.specCD>0||f.hitstun>0||f.block||f.dead||f.ultKind)return;
  var type=f.ch.spec;
  /* 冷却在触发瞬间开始，特写期间照常流逝 */
- f.specCD=type==="proj"?1.5:(type==="dash"?2.1:2.4);
+ f.specCD=specCooldown(type);
  if(state.cutin&&G.phase==="fight"){f.atkT=Math.max(f.atkT,.3);startCutin(f,foe,type);}
  else executeSpecial(f,foe,type);
+}
+/* 大招持续动作（在 updateFighter 移动阶段调用，覆盖普通输入） */
+function updateUlt(f,foe,dt){
+ f.ultElapsed+=dt;f.ultT-=dt;
+ var k=f.ultKind;
+ if(k==="slam"){
+  if(f.ultPhase==="rise"){
+   f.vx=f.facing*6.4;
+   if(f.ultElapsed>=.36||f.vy>-1.5){
+    f.ultPhase="slam";f.vy=21;f.vx=f.facing*7.6;f.squash=-.75;sfx("swing");
+   }
+  }else if(f.ultPhase==="slam"){
+   f.vy=21;f.vx=f.facing*7.6;
+   if(Math.random()<dt*46)
+    G.particles.push({x:f.x+(Math.random()-.5)*56,y:f.y-96,vx:-f.facing*1.5,vy:-6,
+     life:.28,t:0,col:"rgba(255,220,170,.8)",r:3.5+Math.random()*3.5,grav:0});
+  }else f.vx*=Math.pow(.0001,dt);
+ }else if(k==="caramel"){
+  if(f.onGround)f.vx*=Math.pow(.001,dt);
+ }else if(k==="fountain"){
+  f.vx=f.facing*1.6;
+ }else if(k==="combo"){
+  var dx=foe.x-f.x;
+  if(f.ultHits>0&&!foe.dead){
+   f.facing=dx>=0?1:-1;
+   var dy=(foe.y-52)-(f.y-52);
+   f.vy=f.vy*.82+Math.max(-6,Math.min(6,dy*.09))*.18;
+  }
+  var targetVx=f.ultHits>0?Math.max(-9.5,Math.min(9.5,dx*.22)):f.facing*10.6;
+  f.vx+=(targetVx-f.vx)*Math.min(1,dt*14);
+  f.ultTick-=dt;
+  if(f.ultTick<=0){
+   f.ultTick=.18;f.atkT=.24;sfx("swing");
+   for(var i=0;i<5;i++)
+    G.particles.push({x:f.x+f.facing*(46+Math.random()*26),y:f.y-86+Math.random()*62,
+     vx:f.facing*(3+Math.random()*3),vy:(Math.random()-.5)*3,life:.26,t:0,
+     col:i%2?"#d1b3ff":"#ffab6b",r:3+Math.random()*3,grav:0});
+   if(!foe.dead&&Math.abs(foe.x-(f.x+f.facing*34))<92&&
+      Math.abs((foe.y-52)-(f.y-52))<98){
+    var blocked=foe.block&&foe.onGround;
+    var isFinal=f.ultHits>=4;
+    var dir=foe.x>=f.x?1:-1;
+    if(hitFrom(f,foe,isFinal?6:3.4,isFinal?10.6:2.1,isFinal?.74:.18,dir)){
+     f.ultHits++;
+     if(blocked){f.vx=-dir*6;endUlt(f);return;}
+     if(isFinal){endUlt(f);return;}
+     /* 黏住：前四段把敌人留在爪下 */
+     foe.vx=f.vx*.5;foe.vy=Math.min(foe.vy,-2.4);
+     foe.hitstun=Math.max(foe.hitstun,.24);
+    }
+   }
+  }
+  if(f.ultHits===0&&f.ultElapsed>.44){f.vx*=.35;endUlt(f);return;}
+ }else if(k==="tornado"){
+  f.vx*=Math.pow(.01,dt);f.spinPhase+=dt*19;
+ }
+ if(f.ultT<=0){
+  if(k==="slam"&&f.ultPhase!=="recover"&&!f.onGround)f.ultT=.25;
+  else endUlt(f);
+ }
+}
+/* 地面/持续型大招区域：焦糖、喷泉、旋风、冲击波 */
+function updateZones(dt){
+ for(var i=G.zones.length-1;i>=0;i--){
+  var z=G.zones[i],owner=z.owner;
+  var foe=G.fighters[owner.player===1?1:0];
+  z.t+=dt;
+  if(z.type==="caramel"){
+   var spread=Math.min(1,z.t/.85);
+   z.len=24+(z.maxLen-24)*(1-Math.pow(1-spread,2));
+   if(Math.random()<dt*10)
+    G.particles.push({x:z.x+z.dir*Math.random()*z.len,y:z.y-6,vx:0,
+     vy:-.8-Math.random(),life:.6,t:0,col:"rgba(255,255,255,.55)",
+     r:5+Math.random()*5,grav:-.015,steam:true});
+   z.tick-=dt;
+   if(z.tick<=0){
+    z.tick=.45;
+    var lo=Math.min(z.x-z.dir*42,z.x+z.dir*z.len),
+        hi=Math.max(z.x-z.dir*42,z.x+z.dir*z.len);
+    if(!foe.dead&&foe.x>lo&&foe.x<hi&&foe.y>z.y-46&&foe.y<z.y+20){
+     if(hitFrom(owner,foe,2.7,1.9,-.3,z.dir))
+      burst(foe.x,foe.y-8,"#e8930c",10,3.6);
+    }
+   }
+  }else if(z.type==="fountain"){
+   for(var d=0;d<3;d++)
+    G.particles.push({x:z.x+(Math.random()-.5)*44,y:z.y-16-Math.random()*60,
+     vx:(Math.random()-.5)*2.4,vy:-9-Math.random()*5,life:.55,t:0,
+     col:d?"#ffd98a":"rgba(255,255,255,.9)",r:3.5+Math.random()*4,grav:.3});
+   if(!z.hitDone&&!foe.dead&&Math.abs(foe.x-z.x)<60&&
+      foe.y<z.y+24&&foe.y>z.y-292){
+    z.hitDone=true;
+    if(hitFrom(owner,foe,10+owner.ch.power*.5,11.2,1.38,foe.x>=owner.x?1:-1))
+     burst(foe.x,foe.y-52,"#ffd98a",24,6);
+   }
+  }else if(z.type==="tornado"){
+   z.x+=z.vx*dt*60;
+   if(Math.random()<dt*40)
+    G.particles.push({x:z.x+(Math.random()-.5)*90,y:z.y-Math.random()*230,
+     vx:(Math.random()-.5)*4,vy:-4-Math.random()*4,life:.45,t:0,
+     col:Math.random()<.5?"#ff8a3c":"#ffc93d",r:3+Math.random()*4,grav:-.04});
+   var inside=!foe.dead&&Math.abs(foe.x-z.x)<80&&foe.y<z.y+24&&foe.y>z.y-392;
+   var foeBlocked=foe.block&&foe.onGround;
+   if(inside&&!foeBlocked){
+    /* 卷起：吸向旋风中心并持续升空 */
+    foe.onGround=false;
+    foe.vx+=((z.x-foe.x)*.14-foe.vx)*Math.min(1,dt*7);
+    foe.vy+=(-7-foe.vy)*Math.min(1,dt*6);
+   }
+   z.tick-=dt;
+   if(inside&&z.tick<=0&&z.hits<3){
+    z.tick=.34;z.hits++;
+    if(hitFrom(owner,foe,3.6,2.3,1.05,foe.x>=z.x?1:-1)&&!foeBlocked){
+     foe.vx=(z.x-foe.x)*.1;foe.vy=-7;foe.onGround=false;
+    }
+   }
+   if(inside&&!z.launched&&z.t>=z.dur-.06){
+    z.launched=true;
+    hitFrom(owner,foe,6.2,12.2,1.02,foe.x>=owner.x?1:-1);
+   }
+  }
+  if(z.t>=z.dur)G.zones.splice(i,1);
+ }
 }
 function updateFighter(f,foe,inp,dt){
  var ch=f.ch;
@@ -1717,14 +1910,17 @@ function updateFighter(f,foe,inp,dt){
   f.respawnT-=dt;
   if(f.respawnT<=0&&f.stocks>0){
    f.dead=false;f.x=640;f.y=150;f.vx=0;f.vy=0;f.percent=0;f.invuln=2.2;f.jumps=2;
+   f.ultKind=null;f.ultT=0;f.ultPhase="";f.spinT=0;f.dashT=0;
    burst(640,150,"#9be8ff",20,4);
   }
   return;
  }
  var stunned=f.hitstun>0;
- f.block=!!inp.block&&f.onGround&&!stunned&&f.atkT<=0;
+ f.block=!!inp.block&&f.onGround&&!stunned&&f.atkT<=0&&!f.ultKind;
  var speed=(4.1+ch.speed*.52)*(f.player===2?DIFF[state.diff].speedMul:1);
- if(!stunned&&!f.block&&f.dashT<=0){
+ if(f.ultKind&&!stunned){
+  updateUlt(f,foe,dt);
+ }else if(!stunned&&!f.block&&f.dashT<=0){
   if(inp.left){f.vx=-speed;f.facing=-1;f.runPhase+=dt*13;}
   else if(inp.right){f.vx=speed;f.facing=1;f.runPhase+=dt*13;}
   else if(f.onGround)f.vx*=Math.pow(.0001,dt);
@@ -1732,15 +1928,18 @@ function updateFighter(f,foe,inp,dt){
  }else if(f.onGround&&f.dashT<=0){
   f.vx*=Math.pow(f.block?.00001:.02,dt);
  }
- if(inp.jump&&!stunned&&!f.block){
+ if(inp.jump&&!stunned&&!f.block&&!f.ultKind){
   if(f.onGround){f.vy=-14.6;f.onGround=false;f.jumps=1;f.squash=-.55;sfx("jump");burst(f.x,f.y,"rgba(255,240,210,.8)",6,2.2);}
   else if(f.jumps>0){f.vy=-13;f.jumps--;f.squash=-.55;sfx("djump");
    burst(f.x,f.y-6,"rgba(255,255,255,.95)",10,2.8);}
  }
  /* 重力与速降 */
  var grav=.62;
- if(inp.down&&!f.onGround&&f.vy>-2)f.vy=Math.max(f.vy,15.5);
- f.vy=Math.min(19,f.vy+grav*(f.dashT>0?.25:1)*dt*60);
+ if(inp.down&&!f.ultKind&&!f.onGround&&f.vy>-2)f.vy=Math.max(f.vy,15.5);
+ var gravMul=f.dashT>0?.25:(f.ultKind==="combo"?.32:
+  (f.ultKind==="tornado"?.5:
+  (f.ultKind==="slam"&&f.ultPhase==="slam"?0:1)));
+ f.vy=Math.min(21,f.vy+grav*gravMul*dt*60);
  var prevY=f.y;
  f.x+=f.vx*dt*60;f.y+=f.vy*dt*60;
  /* 平台碰撞（单向） */
@@ -1751,7 +1950,8 @@ function updateFighter(f,foe,inp,dt){
    var p=plats[i];
    if(f.x>p.x-16&&f.x<p.x+p.w+16&&prevY<=p.y+2&&f.y>=p.y){
     f.y=p.y;f.vy=0;f.onGround=true;f.jumps=2;
-    if(!wasGround&&prevY<p.y-14){f.squash=.65;burst(f.x,f.y,"rgba(255,240,210,.7)",7,2.4);}
+    if(f.ultKind==="slam"&&f.ultPhase==="slam")slamLand(f,foe);
+    else if(!wasGround&&prevY<p.y-14){f.squash=.65;burst(f.x,f.y,"rgba(255,240,210,.7)",7,2.4);}
     break;
    }
   }
@@ -1765,7 +1965,7 @@ function updateFighter(f,foe,inp,dt){
   }
  }
  if(f.spinT>0){
-  f.spinT-=dt;
+  f.spinT-=dt;f.spinPhase+=dt*17;
   if(!f.hitDone&&Math.abs(foe.x-f.x)<118&&Math.abs((foe.y-52)-(f.y-52))<104){
    f.hitDone=true;f.atkFromLeft=foe.x>=f.x?1:-1;
    var keep=f.facing;f.facing=f.atkFromLeft;
@@ -1773,7 +1973,7 @@ function updateFighter(f,foe,inp,dt){
   }
  }
  /* 普攻命中判定 */
- if(f.atkT>0.08&&f.atkT<0.24&&!f.hitDone&&f.dashT<=0&&f.spinT<=0){
+ if(f.atkT>0.08&&f.atkT<0.24&&!f.hitDone&&f.dashT<=0&&f.spinT<=0&&!f.ultKind){
   var hx=f.x+f.facing*72,hy=f.y-58;
   if(Math.abs(foe.x-hx)<62&&Math.abs((foe.y-52)-hy)<76){
    f.hitDone=true;f.atkFromLeft=f.facing;
@@ -1793,6 +1993,7 @@ function updateFighter(f,foe,inp,dt){
  }
  /* 出界 */
  if(f.x<-190||f.x>W+190||f.y<-300||f.y>H+210){
+  f.ultKind=null;f.ultT=0;f.ultPhase="";f.spinT=0;f.dashT=0;
   f.stocks--;foe.ko++;
   burst(Math.max(30,Math.min(W-30,f.x)),Math.max(60,Math.min(H-60,f.y-52)),"#ff5d47",42,9);
   G.shake=18;G.slowmo=Math.max(G.slowmo,.32);G.slowScale=.3;
@@ -1881,6 +2082,27 @@ function humanInput(player){
   atk:!!pressed[","],spec:!!pressed["."],block:!!keys["/"]};
 }
 /* ================= CPU ================= */
+/* 按大招形式判断释放时机：下砸/连段要贴近，焦糖/旋风要拉开，喷泉守前方 */
+function cpuWantsSpec(f,foe,dist,dy){
+ if(f.specCD>0||f.ultKind||f.dashT>0||f.spinT>0)return false;
+ /* 突进类大招别冲出擂台自杀 */
+ var main=PLATFORMS[state.stage][0],dir=foe.x>=f.x?1:-1;
+ var travel={dash:330,combo:300,slam:215}[f.ch.spec]||0;
+ if(travel){
+  var landX=f.x+dir*travel;
+  if(landX<main.x-24||landX>main.x+main.w+24)return false;
+ }
+ switch(f.ch.spec){
+  case "dash":return dist>=105&&dist<=340&&Math.abs(dy)<130;
+  case "spin":return dist<=128&&Math.abs(dy)<110;
+  case "slam":return f.onGround&&foe.onGround&&dist>=140&&dist<=320;
+  case "caramel":return foe.onGround&&dist>=135&&dist<=520&&Math.abs(dy)<75;
+  case "fountain":return dist>=45&&dist<=165&&Math.abs(dy)<135;
+  case "combo":return dist>=65&&dist<=305&&Math.abs(dy)<120;
+  case "tornado":return dist>=155&&dist<=460&&Math.abs(dy)<170;
+  default:return dist>240&&dist<560;
+ }
+}
 function cpuInput(f,foe,dt){
  var d=DIFF[state.diff],inp={left:false,right:false,jump:false,down:false,atk:false,spec:false,block:false};
  if(f.dead||foe.dead)return inp;
@@ -1891,27 +2113,45 @@ function cpuInput(f,foe,dt){
   f.aiT=d.react*(0.7+Math.random()*.6);
   var dx=foe.x-f.x,dy=foe.y-f.y,dist=Math.abs(dx);
   f.aiMove=0;f.aiJump=false;f.aiAtk=false;f.aiSpec=false;f.aiBlock=false;
-  if(offStage){
+  var wantsSpec=cpuWantsSpec(f,foe,dist,dy);
+  /* 躲焦糖地面 / 火焰旋风：跳出危险区 */
+  var danger=null;
+  for(var zi=0;zi<G.zones.length;zi++){var zn=G.zones[zi];
+   if(zn.owner===f)continue;
+   if(zn.type==="caramel"&&f.onGround&&Math.abs(f.y-zn.y)<46&&
+      f.x>Math.min(zn.x-zn.dir*42,zn.x+zn.dir*zn.len)&&
+      f.x<Math.max(zn.x-zn.dir*42,zn.x+zn.dir*zn.len))danger=zn;
+   if(zn.type==="tornado"&&Math.abs(f.x-zn.x)<150&&Math.abs(f.y-zn.y)<200&&
+      Math.random()<d.block+.25)danger=zn;
+  }
+  if(danger&&!offStage){
+   f.aiMove=f.x<danger.x?-1:1;
+   if(f.onGround)f.aiJump=true;
+  }else if(offStage){
    f.aiMove=f.x<640?1:-1;
    if((f.y>main.y-40||f.vy>2)&&Math.random()<d.rec)f.aiJump=true;
-  }else if(foe.atkT>0&&dist<150&&Math.random()<d.block){
+  }else if(foe.atkT>0&&dist<150&&Math.random()<d.block&&!wantsSpec){
    f.aiBlock=true;
   }else if(dist>96){
    f.aiMove=dx>0?1:-1;
    if(dy<-90&&Math.random()<.75)f.aiJump=true;
    else if(Math.random()<.1*d.aggro)f.aiJump=true;
-   if(dist>240&&dist<560&&f.specCD<=0&&Math.random()<d.aggro*.8)f.aiSpec=true;
-   if(Math.random()<.16*d.aggro&&f.specCD<=0&&f.ch.spec==="dash")f.aiSpec=true;
+   if(wantsSpec&&Math.random()<.42+d.aggro*.5){
+    f.aiSpec=true;f.aiJump=false;
+    if(f.ch.spec!=="spin")f.aiMove=dx>0?1:-1;
+   }
   }else{
    f.aiMove=Math.random()<.25?(dx>0?-1:1):0;
-   if(Math.random()<d.aggro){
-    if(f.specCD<=0&&Math.random()<.34&&f.ch.spec!=="proj")f.aiSpec=true;
-    else f.aiAtk=true;
+   if(wantsSpec&&Math.random()<.52){
+    f.aiSpec=true;
+    if(f.ch.spec!=="spin")f.aiMove=dx>0?1:-1;
+   }else if(Math.random()<d.aggro){
+    f.aiAtk=true;
    }
-   if(dy<-70&&Math.random()<.6)f.aiJump=true;
+   if(dy<-70&&Math.random()<.6&&!f.aiSpec)f.aiJump=true;
   }
-  /* 抢道具 */
-  if(G.items.length&&Math.random()<.55){
+  /* 抢道具（放技能时不抢，免得转错方向） */
+  if(!f.aiSpec&&G.items.length&&Math.random()<.55){
    var it=G.items[0];
    if(Math.abs(it.x-f.x)>44)f.aiMove=it.x>f.x?1:-1;
    if(it.y<f.y-90&&Math.random()<.7)f.aiJump=true;
@@ -1949,6 +2189,154 @@ function drawItem(c,it,t){
  }
  c.restore();
  steamPuff(c,it.x,it.y-38+bobY,.55,.5);
+}
+/* 大招区域绘制：焦糖池 / 汤汁喷泉 / 火焰旋风 / 下砸冲击波 */
+function drawZones(c,t){
+ var ts=t*.001;
+ G.zones.forEach(function(z){
+  var fade=Math.min(1,z.t/.14)*Math.min(1,Math.max(0,(z.dur-z.t)/.35));
+  c.save();
+  if(z.type==="caramel"){
+   c.translate(z.x,z.y);c.scale(z.dir,1);c.globalAlpha=.96*fade;
+   var len=z.len;
+   var cg=c.createLinearGradient(-42,0,len,0);
+   cg.addColorStop(0,"#8a4a08");cg.addColorStop(.45,"#c97a10");
+   cg.addColorStop(.85,"#e8930c");cg.addColorStop(1,"#f7b731");
+   c.fillStyle=cg;c.beginPath();
+   c.moveTo(-44,2);
+   for(var i=0;i<=10;i++){
+    var bx=-44+(len+44)*i/10;
+    c.quadraticCurveTo(bx-(len+44)/20,-7-Math.sin(i*2.4+ts*3)*2.6,bx,-3+Math.sin(i*1.9)*2);
+   }
+   c.quadraticCurveTo(len+16,4,len-6,10);
+   c.quadraticCurveTo(len*.45,17,-20,12);
+   c.quadraticCurveTo(-48,9,-44,2);c.closePath();c.fill();
+   c.strokeStyle="rgba(110,55,5,.75)";c.lineWidth=2.6;c.stroke();
+   /* 油亮高光 + 冒泡 */
+   c.strokeStyle="rgba(255,230,160,.85)";c.lineWidth=3.4;c.lineCap="round";
+   c.beginPath();c.moveTo(-30,-2);
+   c.quadraticCurveTo(len*.4,-7,Math.max(-10,len-26),-3);c.stroke();
+   for(var b=0;b<13;b++){
+    var px=-34+(len+20)*(b/12)+Math.sin(b*7.3)*7;
+    var pr=2.6+((b*37)%5)+Math.sin(ts*5+b*1.7)*1.1;
+    c.fillStyle=b%3?"rgba(255,205,110,.9)":"rgba(150,80,10,.85)";
+    ell(c,px,2+((b*53)%7),Math.max(1.4,pr),Math.max(1,pr*.62));c.fill();
+   }
+   /* 蔓延前锋的焦糖滴 */
+   c.fillStyle="#f7b731";ell(c,len+4,1,13,8);c.fill();
+   gloss(c,len,-2,8,3.4,.85,-.2);
+   if(z.t<z.dur-.4)steamPuff(c,len*.45,-22,.62,.34*fade);
+  }else if(z.type==="fountain"){
+   var env=Math.min(1,z.t/.12)*Math.min(1,Math.max(0,(z.dur-z.t)/.22));
+   var fh=292*env;
+   c.translate(z.x,z.y);c.globalAlpha=fade;
+   /* 底部汤汁水花 */
+   c.fillStyle="rgba(247,183,49,.85)";ell(c,0,2,62,13);c.fill();
+   c.fillStyle="rgba(255,230,170,.9)";ell(c,0,-1,44,8.5);c.fill();
+   /* 喷泉柱：外层金汤 + 内层白汤 */
+   [[46,"rgba(232,147,12,.62)"],[32,"rgba(247,183,49,.78)"],[18,"rgba(255,240,205,.92)"]]
+   .forEach(function(layer,li){
+    var w=layer[0];
+    c.fillStyle=layer[1];c.beginPath();
+    c.moveTo(-w,0);
+    for(var i=0;i<=5;i++){
+     var yy=-fh*i/5,wob=Math.sin(ts*16+i*1.8+li*2)*6*(i/5);
+     c.quadraticCurveTo(-w*(1-i*.13)+wob,yy-fh/10,-w*(1-(i+1)*.13)+wob,yy-fh/5);
+    }
+    c.quadraticCurveTo(0,-fh-22,w*.34,-fh);
+    for(var j=5;j>=0;j--){
+     var y2=-fh*j/5,wob2=Math.sin(ts*15+j*2.1+li)*6*(j/5);
+     c.quadraticCurveTo(w*(1-j*.13)+wob2,y2-fh/10,w*(1-(j-1)*.13)+wob2,y2+fh/5);
+    }
+    c.closePath();c.fill();
+   });
+   /* 顶部汤花 */
+   for(var d=0;d<9;d++){
+    var da=d/9*Math.PI*2+ts*2.2;
+    c.fillStyle=d%2?"#ffd98a":"#fff3d0";
+    ell(c,Math.cos(da)*(26+Math.sin(ts*7+d)*7),-fh-8+Math.sin(da)*13,
+        8+((d*29)%6),6+((d*17)%5));c.fill();
+   }
+   steamPuff(c,0,-fh-34,.95,.5*fade);
+  }else if(z.type==="tornado"){
+   var tenv=Math.min(1,z.t/.16)*Math.min(1,Math.max(0,(z.dur-z.t)/.3));
+   var th=318*tenv;
+   c.translate(z.x,z.y);c.globalAlpha=fade;
+   /* 底部火圈 */
+   var bg2=c.createRadialGradient(0,0,4,0,0,86);
+   bg2.addColorStop(0,"rgba(255,220,130,.95)");
+   bg2.addColorStop(.55,"rgba(255,120,30,.8)");
+   bg2.addColorStop(1,"rgba(200,50,10,0)");
+   c.fillStyle=bg2;c.save();c.scale(1,.22);ell(c,0,0,86,86);c.fill();c.restore();
+   /* 叠层旋风：越往上越宽，层层错位旋转 */
+   for(var i=0;i<11;i++){
+    var k=i/10,yy=-14-k*(th-24);
+    var rw=(30+k*58)*tenv;
+    var off=Math.sin(ts*13+i*1.35)*13*(0.4+k);
+    var cols=["rgba(200,50,10,.72)","rgba(255,106,26,.8)",
+              "rgba(255,160,32,.85)","rgba(255,220,110,.9)"];
+    c.fillStyle=cols[i%4];
+    c.save();c.translate(off,yy);c.rotate(Math.sin(ts*9+i)*.14);
+    ell(c,0,0,rw,rw*.3);c.fill();
+    c.fillStyle="rgba(255,246,220,.5)";
+    ell(c,-rw*.34,-rw*.1,rw*.42,rw*.13);c.fill();
+    c.restore();
+   }
+   /* 卷起的河粉条 */
+   c.lineCap="round";
+   for(var n=0;n<4;n++){
+    c.strokeStyle=n%2?"rgba(244,205,143,.95)":"rgba(217,154,78,.95)";
+    c.lineWidth=6.5;c.beginPath();
+    for(var st=0;st<=16;st++){
+     var sk=st/16;
+     var sx=Math.sin(ts*11+n*1.9+sk*7.5)*(26+sk*56);
+     var sy=-16-sk*(th-30);
+     if(st===0)c.moveTo(sx,sy);else c.lineTo(sx,sy);
+    }
+    c.stroke();
+   }
+   steamPuff(c,0,-th-16,.8,.35*fade);
+  }else if(z.type==="wave"){
+   var wk=z.t/z.dur;
+   c.translate(z.x,z.y);c.globalAlpha=(1-wk)*.9;
+   c.strokeStyle="#ffcf8a";c.lineWidth=7*(1-wk)+2;
+   c.save();c.scale(1,.2);ell(c,0,0,34+wk*165,34+wk*165);c.stroke();c.restore();
+   c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=3.4*(1-wk)+1;
+   c.save();c.scale(1,.2);ell(c,0,0,20+wk*118,20+wk*118);c.stroke();c.restore();
+  }
+  c.restore();
+ });
+}
+/* 下砸落点标记 + 凤爪爪痕 */
+function drawUltFx(c,t){
+ G.fighters.forEach(function(f){
+  if(f.dead)return;
+  if(f.ultKind==="slam"&&(f.ultPhase==="rise"||f.ultPhase==="slam")){
+   var g=groundBelow(f.x,f.y);
+   if(g.y>f.y-6){
+    var pulse=.6+Math.sin(t*.02)*.25;
+    c.save();c.translate(f.x,g.y+3);c.globalAlpha=pulse;
+    c.strokeStyle="#ff5d47";c.lineWidth=4;
+    c.save();c.scale(1,.22);ell(c,0,0,74,74);c.stroke();c.restore();
+    c.strokeStyle="rgba(255,210,31,.9)";c.lineWidth=2.6;
+    c.save();c.scale(1,.22);ell(c,0,0,46,46);c.stroke();c.restore();
+    c.restore();
+   }
+  }
+  if(f.ultKind==="combo"){
+   var flip=(f.ultHits%2===0)?1:-1;
+   c.save();c.translate(f.x+f.facing*66,f.y-58);c.scale(f.facing,flip);
+   c.lineCap="round";
+   for(var i=0;i<3;i++){
+    c.strokeStyle=i===1?"rgba(255,240,220,.95)":"rgba(209,179,255,.9)";
+    c.lineWidth=i===1?6:4.6;
+    c.beginPath();
+    c.arc(-6,(i-1)*24,44,-.95,.95);
+    c.stroke();
+   }
+   c.restore();
+  }
+ });
 }
 function drawProjectile(c,p){
  c.save();c.translate(p.x,p.y);c.rotate(p.rot);
@@ -2008,7 +2396,7 @@ function drawHUD(c){
   }
   c.globalAlpha=1;
   /* 特技冷却 / 蒸笼 */
-  var cdMax=f.ch.spec==="proj"?1.5:(f.ch.spec==="dash"?2.1:2.4);
+  var cdMax=specCooldown(f.ch.spec);
   var ready=f.specCD<=0;
   c.fillStyle="rgba(255,255,255,.16)";rr(c,right?-160:168,-24,72,9,4.5);c.fill();
   c.fillStyle=ready?"#8dff9a":"#ffb020";
@@ -2322,6 +2710,7 @@ function renderBattle(t){
    ell(c,0,0,50*sc,50*sc);c.fill();c.restore();
   }
  });
+ drawZones(c,t);
  G.fighters.forEach(function(f){
   if(f.dead)return;
   var spd=Math.hypot(f.vx,f.vy);
@@ -2353,14 +2742,18 @@ function renderBattle(t){
   var tilt=f.onGround?Math.max(-.14,Math.min(.14,f.vx*.016))
                      :Math.max(-.3,Math.min(.3,f.vx*.02+f.vy*.006));
   if(f.hitstun>0)tilt+=Math.sin(t*.09)*.06;
+  if(f.ultKind==="slam")tilt=f.ultPhase==="slam"?f.facing*.45:-f.facing*.16;
+  if(f.ultKind==="combo")tilt=f.facing*.28;
   var pose={atk:f.atkT>0?1-f.atkT/.26:0,block:f.block,
    mood:f.hitstun>0?"hurt":"normal",
    run:(f.onGround&&Math.abs(f.vx)>1.2)?f.runPhase:0,
    squash:f.squash+(f.onGround?0:Math.max(-.5,Math.min(.5,-f.vy*.022))),
    tilt:tilt,
-   spin:f.spinT>0?(0.42-f.spinT)*16:0};
+   spin:(f.spinT>0||f.ultKind==="tornado")?f.spinPhase:0};
   /* 攻击/冲刺残影 */
-  if(f.dashT>0||(f.atkT>0.1&&Math.abs(f.vx)>3)){
+  if(f.dashT>0||f.ultKind==="combo"||
+     (f.ultKind==="slam"&&f.ultPhase==="slam")||
+     (f.atkT>0.1&&Math.abs(f.vx)>3)){
    for(var gi=3;gi>=1;gi--){
     var gp={atk:pose.atk,mood:pose.mood,run:pose.run,squash:pose.squash,tilt:tilt,ghost:.10+ (3-gi)*.05};
     drawChar(c,f.ch,f.x-f.vx*gi*2.6,f.y-f.vy*gi*1.4,1.06,f.facing,gp);}
@@ -2378,6 +2771,7 @@ function renderBattle(t){
   c.fillText(f.player===1?"1P":"CPU",f.x,my-6);
   c.restore();
  });
+ drawUltFx(c,t);
  G.projectiles.forEach(function(p){drawProjectile(c,p);});
  G.particles.forEach(function(p){
   var k=Math.max(0,1-p.t/p.life);
@@ -2509,6 +2903,7 @@ function updateBattle(dt){
  if(G.phase==="fight")updateFighter(G.fighters[1],G.fighters[0],inp2,dt);
  if(!G.cutin){inputBuf.keys={};inputBuf.touch={};}
  updateProjectiles(dt);
+ updateZones(dt);
  updateItems(dt);
 }
 
