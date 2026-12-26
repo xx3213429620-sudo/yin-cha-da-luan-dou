@@ -41,6 +41,44 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:n
 .mbtn.primary.arcade{background:linear-gradient(180deg,#ffa07a,#ff5d47 55%,#d92b1c);color:#fff7ea;border-color:#ffd9c9;box-shadow:0 7px 0 #7a1408,0 18px 36px rgba(0,0,0,.55);animation:none;text-shadow:0 2px 0 rgba(90,16,4,.55)}
 .mbtn.primary.arcade:hover,.mbtn.primary.arcade:focus-visible{background:linear-gradient(180deg,#ffb894,#ff7057 55%,#e83a24)}
 .mbtn.primary.arcade:active{box-shadow:0 3px 0 #7a1408,0 10px 22px rgba(0,0,0,.5)}
+.mbtn.primary.training{background:linear-gradient(180deg,#5ee8dc,#19c2b8 55%,#0b8a80);color:#04211f;border-color:#c8fff9;box-shadow:0 7px 0 #065a52,0 18px 36px rgba(0,0,0,.55);animation:none}
+.mbtn.primary.training:hover,.mbtn.primary.training:focus-visible{background:linear-gradient(180deg,#8ff2e8,#2fd4c8 55%,#0fa396)}
+.mbtn.primary.training:active{box-shadow:0 3px 0 #065a52,0 10px 22px rgba(0,0,0,.5)}
+.mbtn.primary.achieve{background:linear-gradient(180deg,#c9a6ff,#8b5cf6 55%,#6d28c9);color:#fff7ea;border-color:#e6d4ff;box-shadow:0 7px 0 #451a7a,0 18px 36px rgba(0,0,0,.55);animation:none;text-shadow:0 2px 0 rgba(50,16,90,.55)}
+.mbtn.primary.achieve:hover,.mbtn.primary.achieve:focus-visible{background:linear-gradient(180deg,#dabfff,#a075ff 55%,#7d3ad9)}
+.mbtn.primary.achieve:active{box-shadow:0 3px 0 #451a7a,0 10px 22px rgba(0,0,0,.5)}
+/* 成就解锁提示：左上角弹出，几秒后消失，不挡战斗 */
+#achToast{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:calc(14px + env(safe-area-inset-left,0px));z-index:12;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,rgba(86,34,16,.96),rgba(38,13,7,.97));border:2px solid rgba(255,210,31,.75);border-radius:16px;padding:10px 18px 10px 12px;box-shadow:0 16px 36px rgba(0,0,0,.6);transform:translateX(-130%);opacity:0;transition:transform .38s cubic-bezier(.2,1.4,.4,1),opacity .3s;pointer-events:none;max-width:min(340px,86vw)}
+#achToast.show{transform:translateX(0);opacity:1}
+#achToast .ach-ico{font-size:32px;line-height:1}
+#achToast .ach-lab{font-size:11px;font-weight:900;letter-spacing:.3em;color:#ffcf9e}
+#achToast .ach-name{font-family:"ZCOOL KuaiLe",sans-serif;font-size:22px;color:#ffd21f;letter-spacing:.08em;line-height:1.2}
+#achToast .ach-desc{font-size:12px;color:#ffe2b8}
+@media (prefers-reduced-motion:reduce){#achToast{transition:opacity .2s}}
+/* 训练场控制条：左上角，无限能量开关 / 重置木桩 / 退出 */
+#trainBar{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:8;display:none;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 190px)}
+#trainBar button{min-height:40px;padding:8px 16px;border-radius:999px;background:rgba(20,8,4,.68);border:2px solid rgba(94,232,220,.55);font-weight:900;letter-spacing:.08em;font-size:14px;color:#eafffc;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#trainBar button.on{background:linear-gradient(180deg,#ffe45c,#ffb020);color:#3a1503;border-color:#fff3c4}
+#trainBar button:hover{filter:brightness(1.15)}
+/* 成就页 */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ach-card{background:linear-gradient(180deg,rgba(255,246,227,.13),rgba(0,0,0,.3));border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 14px 12px;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.35),0 16px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.28)}
+.ach-card .ach-top{display:flex;align-items:center;gap:10px}
+.ach-card .ach-ico{font-size:34px;line-height:1}
+.ach-card .ach-name{font-family:"ZCOOL KuaiLe",sans-serif;font-size:21px;letter-spacing:.08em;line-height:1.15}
+.ach-card .ach-state{margin-left:auto;flex:0 0 auto;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:900;background:rgba(255,255,255,.14);color:#ffe9c9}
+.ach-card.unlocked{border-color:#ffd21f;box-shadow:0 0 0 2px rgba(255,210,31,.55),0 10px 24px rgba(255,176,32,.25)}
+.ach-card.unlocked .ach-name{color:#ffd21f}
+.ach-card.unlocked .ach-state{background:#ffd21f;color:#3a1503}
+.ach-card.locked{opacity:.72}
+.ach-card.locked .ach-ico{filter:grayscale(.85)}
+.ach-card .ach-desc{font-size:13px;color:#ffe2b8;margin:7px 0 9px;line-height:1.5}
+.ach-bar{height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.ach-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#ffd21f)}
+.ach-prog{font-size:12px;font-weight:900;color:#ffcf9e;letter-spacing:.1em;margin-top:5px;text-align:right}
+@media (max-width:640px){.ach-grid{grid-template-columns:1fr 1fr;gap:9px}.ach-card .ach-ico{font-size:27px}.ach-card .ach-name{font-size:18px}}
+/* 结算页称号徽章 */
+#winBadge{display:none;margin-top:9px;padding:5px 16px;border-radius:999px;background:linear-gradient(180deg,#ffe45c,#ffb020);color:#3a1503;border:2px solid #fff3c4;font-weight:900;letter-spacing:.14em;font-size:14px;box-shadow:0 4px 0 #9c4a05}
 /* 玩法说明 / 更新公告并排一行，不增加主页控件高度 */
 .sub-row{display:flex;gap:10px;width:100%}
 .sub-row .mbtn{flex:1;min-width:0;text-align:center;padding-left:8px;padding-right:8px}
@@ -347,7 +385,9 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
   #menu .title .l1{font-size:min(8vw,15vh)}
   #menu .title .l2{font-size:min(9.5vw,17.5vh)}
   #menu .sub{grid-area:sub;align-self:start;margin:10px 0 8px;font-size:12px;letter-spacing:.28em}
-  #menu .menu-btns{grid-area:btns;align-self:center;width:min(292px,40vw);gap:8px;margin:0}
+  #menu .menu-btns{grid-area:btns;align-self:center;width:min(292px,40vw);gap:7px;margin:0}
+  .mode-row .mbtn.primary{padding:8px 6px 7px}
+  .mode-row .mbtn.primary .t{font-size:17px}
   .mbtn{padding:8px 16px}
   .mbtn .t{font-size:17px}
   .mbtn .d{font-size:11px}
@@ -401,6 +441,10 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
       <button class="mbtn primary" id="btnQuick"><span class="t">▶ 快速对战</span><span class="d">选角选场打一把</span></button>
       <button class="mbtn primary arcade" id="btnArcade"><span class="t">🏯 闯关模式</span><span class="d" id="arcadeSub">8关守关逐关挑战</span></button>
     </div>
+    <div class="mode-row">
+      <button class="mbtn primary training" id="btnTraining"><span class="t">🥋 训练场</span><span class="d">木桩陪练 · 无限能量</span></button>
+      <button class="mbtn primary achieve" id="btnAchieve"><span class="t">🏆 成就</span><span class="d" id="achieveSub">称号与进度</span></button>
+    </div>
     <div class="menu-diff"><span class="lab">难度</span>
       <button data-diff="easy">简单</button>
       <button data-diff="normal" class="on">普通</button>
@@ -447,7 +491,7 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
 <section class="screen panel-screen" id="stageSel">
   <div class="panel">
     <h2>选择擂台</h2>
-    <div class="hint">每人 3 条命 · 限时 3 分钟</div>
+    <div class="hint" id="stageHint">每人 3 条命 · 限时 3 分钟</div>
     <div class="stage-grid" id="stageGrid"></div>
     <div class="row-btns">
       <button class="ghost-btn" id="stageBack">返回选角</button>
@@ -467,6 +511,16 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
       <button class="ghost-btn" id="arcadeReset">重新开始</button>
       <button class="big-btn" id="arcadeContinue">继续闯关</button>
     </div>
+  </div>
+</section>
+
+<!-- 成就称号 -->
+<section class="screen panel-screen" id="achieve">
+  <div class="panel">
+    <h2>成就称号</h2>
+    <div class="hint" id="achieveHint">达成条件解锁称号，最高称号会显示在结算页</div>
+    <div class="ach-grid" id="achGrid"></div>
+    <div class="row-btns"><button class="big-btn" id="achieveBack">返回主页</button></div>
   </div>
 </section>
 
@@ -518,6 +572,12 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
       </div>
       <div class="box"><h3>战绩保存</h3>
         <div>胜场、负场、最高连击、闯关通关次数和常用角色会自动保存在本机，主页「设置」里可以查看，也可以清空重来。</div>
+      </div>
+      <div class="box"><h3>训练场</h3>
+        <div>主页「训练场」选好你的点心、陪练木桩和场地就能开练：木桩站着挨打不还手，左上角可开关无限能量（绝技随便放）、重置木桩的百分比和位置，练完点「退出」回主页。训练不计战绩。</div>
+      </div>
+      <div class="box"><h3>成就称号</h3>
+        <div>主页「成就」查看六个称号的进度：初出茅庐（首胜）、十胜将军（胜 10 场）、连击高手（单局 8 连击）、饮茶宗师（闯关通关）、百战老将（打满 100 场）、绝技达人（绝技击杀 20 次）。解锁时左上角弹出提示，最高称号显示在结算页，进度保存在本机。</div>
       </div>
     </div>
     <div class="row-btns"><button class="big-btn" id="howBack">知道了</button></div>
@@ -697,6 +757,7 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
       <div class="result-info">
         <div id="winTitle">烧卖 胜利！</div>
         <div id="winSub">茶楼之王诞生</div>
+        <div><span id="winBadge"></span></div>
         <div class="score-table" id="scoreTable"></div>
       </div>
     </div>
@@ -709,6 +770,12 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
 </section>
 
 <button id="pauseBtn" aria-label="暂停">⏸</button>
+<div id="trainBar">
+  <button id="trainInfinite" class="on" aria-pressed="true">⚡ 无限能量 开</button>
+  <button id="trainReset">重置木桩</button>
+  <button id="trainExit">退出训练</button>
+</div>
+<div id="achToast" role="status"><div class="ach-ico">🏆</div><div><div class="ach-lab">成就解锁</div><div class="ach-name"></div><div class="ach-desc"></div></div></div>
 <div id="rotateHint">横屏游玩体验更佳</div>
 <div id="touch">
   <div class="cluster move">
@@ -802,11 +869,11 @@ function refreshMenuArcade(){
  else el.textContent="8关守关逐关挑战";
 }
 /* 战绩：胜/负/平、最高连击、闯关通关次数、常用角色，本地保存 */
-var stats={wins:0,losses:0,draws:0,bestCombo:0,arcadeClears:0,charUses:[0,0,0,0,0,0,0,0]};
+var stats={wins:0,losses:0,draws:0,bestCombo:0,arcadeClears:0,ultKills:0,charUses:[0,0,0,0,0,0,0,0]};
 try{
  var savedStats=JSON.parse(localStorage.getItem("yincha-stats-v1")||"null");
  if(savedStats){
-  ["wins","losses","draws","bestCombo","arcadeClears"].forEach(function(k){
+  ["wins","losses","draws","bestCombo","arcadeClears","ultKills"].forEach(function(k){
    if(typeof savedStats[k]==="number"&&savedStats[k]>=0)stats[k]=Math.floor(savedStats[k]);
   });
   if(Array.isArray(savedStats.charUses))
@@ -851,6 +918,87 @@ function renderStats(){
  }
  var clearBtn=document.getElementById("btnClearStats");
  clearBtn.textContent="清空战绩";clearBtn.classList.remove("armed");
+}
+/* 成就称号：进度挂在战绩上，解锁状态本地保存；最高称号显示在结算页 */
+var ACHIEVEMENTS=[
+ {id:"firstWin",name:"初出茅庐",desc:"赢下第一场对战",icon:"🌱",goal:1,rank:1,
+  val:function(){return stats.wins;}},
+ {id:"tenWins",name:"十胜将军",desc:"累计胜场达到 10 场",icon:"⚔️",goal:10,rank:2,
+  val:function(){return stats.wins;}},
+ {id:"combo8",name:"连击高手",desc:"单局打出 8 连击",icon:"🔥",goal:8,rank:3,
+  val:function(){return stats.bestCombo;}},
+ {id:"hundred",name:"百战老将",desc:"累计打满 100 场对战",icon:"🎖️",goal:100,rank:4,
+  val:function(){return stats.wins+stats.losses+stats.draws;}},
+ {id:"ult20",name:"绝技达人",desc:"用绝技击飞对手 20 次",icon:"💥",goal:20,rank:5,
+  val:function(){return stats.ultKills;}},
+ {id:"master",name:"饮茶宗师",desc:"闯关模式八关全通关",icon:"👑",goal:1,rank:6,
+  val:function(){return Math.max(stats.arcadeClears,arcadeProgress.cleared?1:0);}}
+];
+var achUnlocked={};
+try{
+ var savedAch=JSON.parse(localStorage.getItem("yincha-achieve-v1")||"null");
+ if(savedAch&&typeof savedAch==="object")achUnlocked=savedAch;
+}catch(e){}
+function persistAchievements(){
+ try{localStorage.setItem("yincha-achieve-v1",JSON.stringify(achUnlocked));}catch(e){}
+}
+function achCount(){
+ return ACHIEVEMENTS.filter(function(a){return achUnlocked[a.id];}).length;
+}
+function currentTitle(){
+ var best=null;
+ ACHIEVEMENTS.forEach(function(a){
+  if(achUnlocked[a.id]&&(!best||a.rank>best.rank))best=a;
+ });
+ return best;
+}
+var achQueue=[],achShowing=false;
+function showNextAchToast(){
+ if(achShowing||!achQueue.length)return;
+ achShowing=true;
+ var a=achQueue.shift(),el=document.getElementById("achToast");
+ el.querySelector(".ach-ico").textContent=a.icon;
+ el.querySelector(".ach-name").textContent=a.name;
+ el.querySelector(".ach-desc").textContent=a.desc;
+ el.classList.add("show");sfx("ready");
+ setTimeout(function(){
+  el.classList.remove("show");
+  setTimeout(function(){achShowing=false;showNextAchToast();},380);
+ },3400);
+}
+function checkAchievements(silent){
+ var changed=false;
+ ACHIEVEMENTS.forEach(function(a){
+  if(!achUnlocked[a.id]&&a.val()>=a.goal){
+   achUnlocked[a.id]=Date.now();changed=true;
+   if(!silent)achQueue.push(a);
+  }
+ });
+ if(changed){persistAchievements();refreshMenuAchieve();}
+ if(!silent)showNextAchToast();
+}
+function refreshMenuAchieve(){
+ var el=document.getElementById("achieveSub");if(!el)return;
+ var t=currentTitle();
+ el.textContent=t?("称号 · "+t.name+"（"+achCount()+"/6）"):"称号与进度";
+}
+function buildAchievePanel(){
+ var grid=document.getElementById("achGrid");grid.innerHTML="";
+ var t=currentTitle();
+ document.getElementById("achieveHint").textContent=
+  "已解锁 "+achCount()+" / 6"+(t?" · 当前称号「"+t.name+"」，显示在结算页":" · 达成条件解锁称号，最高称号显示在结算页");
+ ACHIEVEMENTS.forEach(function(a){
+  var v=a.val(),done=!!achUnlocked[a.id];
+  var card=document.createElement("div");
+  card.className="ach-card "+(done?"unlocked":"locked");
+  card.innerHTML='<div class="ach-top"><div class="ach-ico">'+a.icon+'</div>'+
+   '<div class="ach-name">'+a.name+'</div>'+
+   '<div class="ach-state">'+(done?"已解锁 ✓":"未解锁")+'</div></div>'+
+   '<div class="ach-desc">'+a.desc+'</div>'+
+   '<div class="ach-bar"><i style="width:'+Math.min(100,Math.round(v/a.goal*100))+'%"></i></div>'+
+   '<div class="ach-prog">'+Math.min(v,a.goal)+" / "+a.goal+'</div>';
+  grid.appendChild(card);
+ });
 }
 var canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
 var view={s:1,ox:0,oy:0,dw:0,dh:0};
@@ -2641,8 +2789,10 @@ function makeFighter(charIdx,player,x,facing){
   ultFxUntil:0,ultFxDone:true,ultKillUntil:0,
   aiT:0,aiMove:0,aiJump:false,aiAtk:false,aiSpec:false,aiBlock:false,aiUlt:false};
 }
+var trainInfinite=true; /* 训练场无限能量开关（默认开，方便测绝技） */
 function startBattle(){
- G={t:0,timeLeft:180,phase:"count",countT:3.6,lastCount:4,
+ var training=state.mode==="training";
+ G={t:0,timeLeft:180,phase:training?"fight":"count",countT:3.6,lastCount:4,training:training,
     fighters:[makeFighter(state.selP1,1,425,1),makeFighter(state.selP2,2,855,-1)],
     projectiles:[],particles:[],texts:[],items:[],zones:[],blasts:[],itemT:7,shake:0,hitstop:0,
     diffKey:state.mode==="arcade"?ARCADE[state.arcadeLevel-1].diff:state.diff,
@@ -2652,7 +2802,9 @@ function startBattle(){
     cutin:null,cutinQueue:[],ultFx:null,ultFreeze:0};
  inputBuf.keys={};inputBuf.touch={};
  G.fighters[0].y=PLATFORMS[state.stage][0].y;G.fighters[1].y=PLATFORMS[state.stage][0].y;
+ if(training&&trainInfinite)G.fighters[0].energy=100;
  showScreen("battle");
+ if(training)banner("训练场 · 木桩站着挨打","#5ee8dc");
 }
 function banner(txt,col){G.banner=txt;G.bannerCol=col||"#ffd21f";G.bannerT=1.15;}
 function burst(x,y,col,n,spd){
@@ -2773,8 +2925,8 @@ function applyHit(att,def,dmg,kb,angleUp){
  def.flash=.14;def.squash=.7;def.pctPop=1;
  if(!blocked){
   att.combo=att.comboT>0?att.combo+1:1;att.comboT=COMBO_WINDOW;att.comboPop=1;
-  /* 战绩：玩家最高连击实时刷新保存，破纪录时飘字庆祝一次 */
-  if(att.player===1&&att.combo>stats.bestCombo){
+  /* 战绩：玩家最高连击实时刷新保存，破纪录时飘字庆祝一次（训练场不计） */
+  if(att.player===1&&!G.training&&att.combo>stats.bestCombo){
    stats.bestCombo=att.combo;persistStats();
    if(att.combo>=5&&!G.recordBroken){
     G.recordBroken=true;
@@ -2782,6 +2934,7 @@ function applyHit(att,def,dmg,kb,angleUp){
     sfx("ready");
    }
   }
+  if(att.player===1&&!G.training&&att.combo>=8)checkAchievements();
   if(att.combo>=3)steamTrail(att.player===1?148:W-148,92,2+comboGrade(att.combo).tier*2,130);
   /* 被打中即断连：防守方的连击清零 */
   if(def.combo>=2)def.comboBreakT=.7;
@@ -3426,12 +3579,15 @@ function updateFighter(f,foe,inp,dt){
  if(f.dead){
   f.respawnT-=dt;
   if(f.respawnT<=0&&f.stocks>0){
-   f.dead=false;f.x=640;f.y=150;f.vx=0;f.vy=0;f.percent=0;f.invuln=2.2;f.jumps=2;
+   f.dead=false;
+   f.x=G.training?(f.player===1?425:855):640;
+   f.y=G.training?PLATFORMS[state.stage][0].y:150;
+   f.vx=0;f.vy=0;f.percent=0;f.invuln=2.2;f.jumps=2;
    f.coyoteT=0;f.jumpBufT=0;
    f.chiliT=0;f.freezeNext=false;f.frozenT=0;f.chopsticks=0;f.steamer=false;
    f.ultKind=null;f.ultT=0;f.ultPhase="";f.spinT=0;f.dashT=0;
    f.ult2=null;f.cagedT=0;f.poolT=0;
-   burst(640,150,"#9be8ff",20,4);
+   burst(f.x,f.y-60,"#9be8ff",20,4);
   }
   return;
  }
@@ -3575,6 +3731,25 @@ function updateFighter(f,foe,inp,dt){
   f.ultKind=null;f.ultT=0;f.ultPhase="";f.spinT=0;f.dashT=0;
   f.ult2=null;f.cagedT=0;f.poolT=0;
   f.chiliT=0;f.freezeNext=false;f.frozenT=0;f.chopsticks=0;f.steamer=false;
+  /* 绝技击杀计数（成就「绝技达人」）：绝技命中后 3.5 秒内击飞出界，训练场不计 */
+  var wasUltKill=foe.ultKillUntil>G.realT;
+  if(wasUltKill&&foe.player===1&&!G.training){
+   stats.ultKills++;persistStats();checkAchievements();
+  }
+  if(G.training){
+   /* 训练场：不扣命、不结算，击飞后原地复活继续挨打；绝技击杀定格演出保留方便测试 */
+   spawnBlast(f);G.shake=14;sfx("ko");
+   if(wasUltKill){
+    G.ultFreeze=.45;
+    G.ultFx={t:0,dur:1.05,att:foe,
+     x:Math.max(70,Math.min(W-70,f.x)),y:Math.max(90,Math.min(H-90,f.y-56)),
+     dir:f.vx!==0?(f.vx>0?1:-1):(f.x>=640?1:-1),kill:true};
+    G.shake=6;tone(52,.6,"sine",.4,-18);sfx("slowmo");
+   }else banner(f.ch.name+" 被击飞！重置中","#5ee8dc");
+   foe.ultKillUntil=0;foe.combo=0;foe.comboT=0;f.combo=0;f.comboT=0;
+   f.dead=true;f.respawnT=1.0;f.vx=0;f.vy=0;
+   return;
+  }
   f.stocks--;foe.ko++;
   spawnBlast(f);
   G.shake=18;G.slowmo=Math.max(G.slowmo,.32);G.slowScale=.3;
@@ -3608,7 +3783,7 @@ function endBattle(winnerIdx){
  else stats.draws++;
  stats.charUses[state.selP1]++;
  if(state.mode==="arcade"&&winnerIdx===0&&state.arcadeLevel>=8)stats.arcadeClears++;
- persistStats();
+ persistStats();checkAchievements();
  if(state.mode==="arcade"&&winnerIdx===0){
   if(state.arcadeLevel>=8)arcadeProgress.cleared=true;
   else arcadeProgress.level=Math.max(arcadeProgress.level,state.arcadeLevel+1);
@@ -4900,13 +5075,13 @@ function drawHUD(c){
  c.save();c.textAlign="center";
  c.fillStyle="rgba(20,8,4,.62)";rr(c,566,14,148,54,14);c.fill();
  c.strokeStyle=tl<=10?"#ff5d47":"rgba(255,210,31,.6)";c.lineWidth=2.4;rr(c,566,14,148,54,14);c.stroke();
- c.fillStyle=tl<=10?"#ff8a70":"#fff6e3";
+ c.fillStyle=tl<=10&&!G.training?"#ff8a70":"#fff6e3";
  c.font="900 34px 'Noto Sans SC',sans-serif";c.textBaseline="middle";
- c.fillText(mm+":"+ss,640,43);
+ c.fillText(G.training?"训练场":mm+":"+ss,640,43);
  c.restore();
  [[f1,26,"#ffcf1f","玩家 1"],[f2,W-26,"#19c2b8",
    state.mode==="arcade"?("第 "+state.arcadeLevel+" 关 · "+DIFF[G.diffKey].label)
-                        :("电脑 · "+DIFF[G.diffKey].label)]].forEach(function(cfg){
+                        :(G.training?"木桩 · 训练场":("电脑 · "+DIFF[G.diffKey].label))]].forEach(function(cfg){
   var f=cfg[0],x=cfg[1],col=cfg[2],right=f.player===2;
   c.save();
   c.translate(x,H-24);
@@ -4920,8 +5095,12 @@ function drawHUD(c){
   c.fillStyle=f.pctPop>.55?"#ffffff":pctColor(f.percent);
   c.font="900 "+Math.round(44*(1+f.pctPop*.32))+"px 'Noto Sans SC',sans-serif";
   c.fillText(Math.floor(f.percent)+"%",tx,-54);
-  /* 命数 */
-  for(var i=0;i<3;i++){
+  /* 命数（训练场无限命，显示 ∞） */
+  if(G.training){
+   c.fillStyle="#5ee8dc";c.font="900 24px 'Noto Sans SC',sans-serif";
+   c.fillText("∞",right?-28:100,-24);
+  }
+  for(var i=0;i<(G.training?0:3);i++){
    var sx=right?-28-i*24:100+i*24;
    c.globalAlpha=i<f.stocks?1:.22;
    c.fillStyle="#ffd21f";ell(c,sx,-34,10,8.4);c.fill();
@@ -5598,8 +5777,8 @@ function updateBattle(dt){
   return;
  }
  if(G.phase!=="fight")return;
- G.timeLeft-=dt;
- if(G.timeLeft<=0){
+ if(!G.training)G.timeLeft-=dt;
+ if(!G.training&&G.timeLeft<=0){
   G.timeLeft=0;banner("时间到！","#ffd21f");
   var a=G.fighters[0],b=G.fighters[1];
   var win=a.stocks!==b.stocks?(a.stocks>b.stocks?0:1):
@@ -5612,14 +5791,21 @@ function updateBattle(dt){
    steamTrail(f.player===1?148:W-148,84,1,150);
  });
  var inp1=humanInput(1);
- var inp2=cpuInput(G.fighters[1],G.fighters[0],dt);
+ /* 训练场：木桩不输入、站着挨打，空闲时面朝玩家；无限能量锁满 */
+ var inp2=G.training?{left:false,right:false,jump:false,down:false,atk:false,spec:false,ult:false,block:false}
+                    :cpuInput(G.fighters[1],G.fighters[0],dt);
+ if(G.training){
+  var dummy=G.fighters[1];
+  if(!dummy.dead&&dummy.onGround&&dummy.hitstun<=0&&dummy.frozenT<=0&&dummy.cagedT<=0)
+   dummy.facing=G.fighters[0].x>=dummy.x?1:-1;
+  if(trainInfinite)G.fighters[0].energy=100;
+ }
  updateFighter(G.fighters[0],G.fighters[1],inp1,dt);
  if(G.phase==="fight")updateFighter(G.fighters[1],G.fighters[0],inp2,dt);
  if(!G.cutin){inputBuf.keys={};inputBuf.touch={};}
  updateProjectiles(dt);
  updateZones(dt);
- updateItems(dt);
- updateHazards(dt);
+ if(!G.training){updateItems(dt);updateHazards(dt);} /* 训练场无道具无机关，专心测招 */
 }
 
 /* ================= 菜单背景 ================= */
@@ -5654,7 +5840,7 @@ function renderMenuBG(t){
  c.fillStyle=vg;c.fillRect(0,0,W,H);
 }
 /* ================= 界面流程 ================= */
-var screens={menu:"menu",select:"select",stage:"stageSel",howto:"howto",pause:"pause",result:"result",arcade:"arcade",settings:"settings"};
+var screens={menu:"menu",select:"select",stage:"stageSel",howto:"howto",pause:"pause",result:"result",arcade:"arcade",settings:"settings",achieve:"achieve"};
 var paused=false,settingsReturn="menu";
 function showScreen(name){
  state.screen=name;
@@ -5670,24 +5856,27 @@ function showScreen(name){
  bgmDuck(name==="pause"||(name==="settings"&&settingsReturn==="pause"));
  var isTouch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
  document.getElementById("touch").style.display=(name==="battle"&&isTouch)?"flex":"none";
- if(name==="menu")refreshMenuArcade();
+ document.getElementById("trainBar").style.display=
+  (name==="battle"&&state.mode==="training")?"flex":"none";
+ if(name==="menu"){refreshMenuArcade();refreshMenuAchieve();}
  resize();
 }
 function startMode(mode,pendingLevel,fresh){
  audio();sfx("ui");state.mode=mode;state.activeTab=1;
- var arcade=mode==="arcade";
+ var arcade=mode==="arcade",training=mode==="training";
  if(arcade){
   state.arcadePendingLevel=pendingLevel||1;
   state.arcadeFresh=fresh!==false;
  }
- document.getElementById("tabP2").textContent="电脑";
+ document.getElementById("tabP2").textContent=training?"木桩":"电脑";
  document.getElementById("tabP2").style.display=arcade?"none":"";
- document.getElementById("diffSeg").style.display=arcade?"none":"";
+ document.getElementById("diffSeg").style.display=(arcade||training)?"none":"";
  document.getElementById("selNext").textContent=arcade?
   (state.arcadePendingLevel>1?"继续第 "+state.arcadePendingLevel+" 关 →":"开始闯关 →"):"选择场地 →";
  document.getElementById("selectHint").textContent=arcade?
   "选好你的点心，逐关挑战八位守关者，难度逐关递增，通关八关即成「饮茶宗师」":
-  "先选你的点心，再点「电脑」给对手选（或随机）";
+  (training?"先选你的点心，再点「木桩」选陪练角色——站着挨打不还手，不计战绩"
+           :"先选你的点心，再点「电脑」给对手选（或随机）");
  refreshSelect();showScreen("select");
 }
 function startArcadeLevel(lv,fresh){
@@ -5755,9 +5944,11 @@ function refreshSelect(){
  document.getElementById("statBox").innerHTML=
   statRow("力量",ch.power)+statRow("速度",ch.speed)+statRow("体重",ch.weight)+
   '<div class="spec-line"><b>'+ch.name+'</b> · 小技能「'+ch.specName+'」：'+ch.specDesc+
-  (state.mode!=="arcade"&&state.activeTab===2?"（电脑使用）":"")+"</div>"+
+  (state.mode!=="arcade"&&state.activeTab===2?(state.mode==="training"?"（木桩）":"（电脑使用）"):"")+"</div>"+
   '<div class="spec-line">绝技「<b>'+ch.ult+'</b>」：'+ch.ultDesc+'（能量满格释放）</div>'+
-  '<div class="spec-line">电脑打法「<b>'+AI_PROFILES[ch.id].name+'</b>」：'+AI_PROFILES[ch.id].desc+'</div>';
+  (state.mode==="training"&&state.activeTab===2
+   ?'<div class="spec-line">训练场木桩：站着挨打不还手，被击飞后自动重置</div>'
+   :'<div class="spec-line">电脑打法「<b>'+AI_PROFILES[ch.id].name+'</b>」：'+AI_PROFILES[ch.id].desc+'</div>');
 }
 function buildSelect(){
  var grid=document.getElementById("charGrid");
@@ -5771,7 +5962,8 @@ function buildSelect(){
   card.addEventListener("click",function(){
    audio();sfx("ui");
    if(state.mode==="arcade")state.selP1=i;
-   else if(state.activeTab===1){state.selP1=i;if(state.selP2===i)state.selP2=(i+1)%CHARS.length;}
+   else if(state.activeTab===1){state.selP1=i;
+    if(state.mode!=="training"&&state.selP2===i)state.selP2=(i+1)%CHARS.length;}
    else state.selP2=i;
    refreshSelect();
   });
@@ -5847,6 +6039,9 @@ function showResult(){
   document.getElementById("winSub").textContent=
    state.mode==="arcade"?"势均力敌，重试本关":"势均力敌，再饮一壶";
  }
+ var title=currentTitle(),badge=document.getElementById("winBadge");
+ badge.style.display=title?"inline-block":"none";
+ if(title)badge.textContent=title.icon+" 称号 · "+title.name;
  var a=G.fighters[0],b=G.fighters[1];
  document.getElementById("scoreTable").innerHTML=
   '<div class="col"><div><b>'+a.ch.name+'</b>（1P）</div><div>击飞 '+a.ko+' 次</div><div>造成伤害 '+Math.round(a.dmgDealt)+'%</div><div>剩余命数 '+Math.max(0,a.stocks)+'</div></div>'+
@@ -5859,6 +6054,37 @@ function showResult(){
  }else rematch.textContent="再来一局";
 }
 document.getElementById("btnQuick").addEventListener("click",function(){startMode("quick");});
+document.getElementById("btnTraining").addEventListener("click",function(){startMode("training");});
+document.getElementById("btnAchieve").addEventListener("click",function(){
+ audio();sfx("ui");buildAchievePanel();showScreen("achieve");
+});
+document.getElementById("achieveBack").addEventListener("click",function(){sfx("ui");showScreen("menu");});
+function syncTrainBar(){
+ var b=document.getElementById("trainInfinite");
+ b.textContent=trainInfinite?"⚡ 无限能量 开":"⚡ 无限能量 关";
+ b.classList.toggle("on",trainInfinite);
+ b.setAttribute("aria-pressed",trainInfinite?"true":"false");
+}
+document.getElementById("trainInfinite").addEventListener("click",function(){
+ trainInfinite=!trainInfinite;syncTrainBar();sfx("ui");
+ if(G&&G.training){
+  if(trainInfinite){G.fighters[0].energy=100;floatText(G.fighters[0].x,G.fighters[0].y-176,"无限能量开 · 绝技随便放","#ffe45c",28);}
+  else{G.fighters[0].energy=0;floatText(G.fighters[0].x,G.fighters[0].y-176,"无限能量关 · 正常攒能量","#9be8ff",28);}
+ }
+});
+document.getElementById("trainReset").addEventListener("click",function(){
+ sfx("ui");if(!G||!G.training)return;
+ var d=G.fighters[1];
+ d.dead=false;d.percent=0;d.x=855;d.y=PLATFORMS[state.stage][0].y;
+ d.vx=0;d.vy=0;d.hitstun=0;d.frozenT=0;d.cagedT=0;d.poolT=0;d.combo=0;d.comboT=0;
+ d.ultKind=null;d.ultT=0;d.ultPhase="";d.ult2=null;d.spinT=0;d.dashT=0;d.facing=-1;
+ d.chiliT=0;d.freezeNext=false;d.chopsticks=0;d.steamer=false;d.energy=0;
+ burst(d.x,d.y-60,"#5ee8dc",18,4);
+ floatText(d.x,d.y-150,"木桩已重置","#5ee8dc",26);
+});
+document.getElementById("trainExit").addEventListener("click",function(){
+ paused=false;sfx("ui");G=null;showScreen("menu");
+});
 document.getElementById("btnArcade").addEventListener("click",openArcade);
 document.getElementById("arcadeBack").addEventListener("click",function(){sfx("ui");showScreen("menu");});
 document.getElementById("arcadeReset").addEventListener("click",function(){startMode("arcade",1,true);});
@@ -5904,7 +6130,8 @@ document.getElementById("btnClearStats").addEventListener("click",function(){
  if(!this.classList.contains("armed")){
   this.classList.add("armed");this.textContent="确定清空？";sfx("ui");return;
  }
- stats={wins:0,losses:0,draws:0,bestCombo:0,arcadeClears:0,charUses:[0,0,0,0,0,0,0,0]};
+ stats={wins:0,losses:0,draws:0,bestCombo:0,arcadeClears:0,ultKills:0,charUses:[0,0,0,0,0,0,0,0]};
+ achUnlocked={};persistAchievements();refreshMenuAchieve();
  persistStats();renderStats();sfx("ui");
 });
 document.getElementById("btnHow").addEventListener("click",function(){audio();sfx("ui");showScreen("howto");});
@@ -6063,7 +6290,12 @@ document.querySelectorAll("[data-diff]").forEach(function(b){
 document.getElementById("selBack").addEventListener("click",function(){sfx("ui");showScreen("menu");});
 document.getElementById("selNext").addEventListener("click",function(){
  if(state.mode==="arcade"){startArcadeLevel(state.arcadePendingLevel,state.arcadeFresh);return;}
- sfx("ui");showScreen("stage");
+ sfx("ui");
+ var training=state.mode==="training";
+ document.getElementById("stageHint").textContent=training?
+  "木桩站着挨打 · 不计战绩 · 左上角可开关无限能量":"每人 3 条命 · 限时 3 分钟";
+ document.getElementById("btnFight").textContent=training?"开始训练！":"开打！";
+ showScreen("stage");
 });
 document.getElementById("stageBack").addEventListener("click",function(){sfx("ui");showScreen("select");});
 document.getElementById("btnFight").addEventListener("click",function(){audio();sfx("go");paused=false;startBattle();});
@@ -6090,9 +6322,11 @@ document.getElementById("btnReselect").addEventListener("click",function(){
 document.getElementById("btnHome").addEventListener("click",function(){sfx("ui");G=null;showScreen("menu");});
 /* 选角卡片的 2P/CPU 角标随模式刷新 */
 var origStartMode=startMode;
-startMode=function(mode){
- origStartMode(mode);
- document.querySelectorAll(".badge.b2").forEach(function(b){b.textContent="CPU";});
+startMode=function(mode,pendingLevel,fresh){
+ origStartMode(mode,pendingLevel,fresh);
+ document.querySelectorAll(".badge.b2").forEach(function(b){
+  b.textContent=mode==="training"?"木桩":"CPU";
+ });
 };
 /* ================= 主循环 ================= */
 var lastT=performance.now();
@@ -6125,7 +6359,8 @@ function frame(now){
  }
  pressed={};touchPressed={};
 }
-buildSelect();buildStages();refreshSelect();refreshMenuArcade();syncSettingsUI();renderStats();resize();showScreen("menu");
+buildSelect();buildStages();refreshSelect();refreshMenuArcade();syncSettingsUI();renderStats();
+checkAchievements(true);refreshMenuAchieve();syncTrainBar();resize();showScreen("menu");
 /* 预载绝技大字书法体，命中瞬间不闪默认字体 */
 if(document.fonts&&document.fonts.load)
  document.fonts.load("100px 'Ma Shan Zheng'","蟹籽天降水晶牢笼叉烧陨石焦糖火山汤汁海啸豉汁龙卷镬气冲天流心瀑布");
