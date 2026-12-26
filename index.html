@@ -1013,7 +1013,7 @@ var CHARS=[
  {id:"fungzaau",ult:"豉汁龙卷",ultDesc:"爪影龙卷卷住对手卷上天连斩，最后甩飞",name:"凤爪",tag:"豉汁入味的爪王",power:9,speed:6,weight:5,spec:"combo",specName:"豉汁连爪",specDesc:"飞扑连段爪击，黏住敌人多段追打",band:"#7f1010",glove:"#c62828",theme:"#c62828",ink:"#4d0808",face:"fierce"},
  {id:"niuhe",ult:"镬气冲天",ultDesc:"火焰柱冲天而起，河粉雨倾泻而下",name:"牛河粉",tag:"镬气十足的炒粉王",power:8,speed:5,weight:8,spec:"tornado",specName:"火焰旋风",specDesc:"升空火焰旋风卷起并灼伤敌人",band:"#5d3408",glove:"#a85b18",theme:"#c97a24",ink:"#3d2004",face:"calm"},
  {id:"liusha",ult:"流心瀑布",ultDesc:"升空倾泻奶黄瀑布，地面留流心池",name:"流沙包",tag:"奶黄流心的甜心",power:7,speed:6,weight:4,spec:"jet",specName:"流心喷射",specDesc:"空中向下喷射奶黄流心，借反冲升空，流心雨砸向敌人，喷射时左右可调整飘移",band:"#e08a00",glove:"#ffbf2e",theme:"#ffbf2e",ink:"#8a5a00",face:"shy"},
- {id:"cheungfun",ult:"肠粉长龙",ultDesc:"粉皮长龙贴地横扫擂台，卷住敌人连段后甩飞",name:"肠粉",tag:"滑溜溜的粉皮卷",power:6,speed:9,weight:3,spec:"slide",specName:"滑溜溜",specDesc:"压扁贴地滑行冲刺，穿过敌人造成伤害并击飞，可一次穿多人",band:"#b85c14",glove:"#e8930c",theme:"#e8930c",ink:"#7a4a12",face:"cheerful"},
+ {id:"cheungfun",ult:"肠粉长龙",ultDesc:"粉皮长龙贴地横扫擂台，卷住敌人连段后甩飞",name:"肠粉",tag:"滑溜溜的粉皮卷",power:6,speed:9,weight:3,spec:"slide",specName:"滑溜溜",specDesc:"压扁贴地滑行冲刺，穿过敌人造成伤害并击飞，可一次穿多人；滑行中按普攻或跳跃可中断",band:"#b85c14",glove:"#e8930c",theme:"#e8930c",ink:"#7a4a12",face:"cheerful"},
  {id:"beefball",ult:"爆浆抱摔",ultDesc:"抱起敌人跳上天滞空，方向键控制落点重重下砸，还能抱着一起飞出界同归于尽",name:"撒尿牛丸",tag:"弹力十足的爆浆丸",power:8,speed:5,weight:8,spec:"bounce",specName:"弹力砸",specDesc:"蓄力弹起砸向敌人，落地冲击波震飞周围的人",band:"#f3e2c2",glove:"#a85b18",theme:"#c97a4a",ink:"#3d1e0c",face:"honest"}
 ];
 var STAGES=[
@@ -4415,54 +4415,6 @@ function updateZones(dt){
       hitFrom(owner,foe,8,13.6,.86,foe.x>=z.x?1:-1);
     });
    }
-  }else if(z.type==="dragon"){ /* 肠粉长龙：粉皮卷龙横扫 */
-   c.translate(z.x,z.y);c.scale(z.dir,1);c.globalAlpha=fade;
-   var denv=Math.min(1,z.t/.16)*Math.min(1,Math.max(0,(z.dur-z.t)/.3));
-   /* 地面酱油渍 + 蒸汽 */
-   c.fillStyle="rgba(122,66,20,.4)";ell(c,0,4,150*denv,15);c.fill();
-   c.fillStyle="rgba(255,255,255,.35)";ell(c,-30,0,110*denv,10);c.fill();
-   /* 龙身：粉皮卷节节相连，波浪起伏 */
-   for(var si=9;si>=0;si--){
-    var sx=96-si*24;
-    var sy=-58-Math.sin(ts*9+si*1.05)*26-(si===0?14:0);
-    var sr=(si===0?47:38-Math.abs(si-3)*2.4)*denv;
-    var sg4=c.createRadialGradient(sx-sr*.36,sy-sr*.4,4,sx,sy,sr*1.15);
-    sg4.addColorStop(0,"#ffffff");sg4.addColorStop(.55,"#f7efdc");sg4.addColorStop(1,"#d9c49a");
-    c.fillStyle=sg4;ell(c,sx,sy,sr,sr*.86);c.fill();
-    c.strokeStyle="rgba(176,140,90,.75)";c.lineWidth=2.8;ell(c,sx,sy,sr,sr*.86);c.stroke();
-    /* 卷层弧线 + 透出的虾仁粉 */
-    c.strokeStyle="rgba(190,160,110,.6)";c.lineWidth=2.4;c.lineCap="round";
-    c.beginPath();c.arc(sx,sy,sr*.62,.5,4.4);c.stroke();
-    c.fillStyle="rgba(255,120,110,.55)";
-    ell(c,sx-sr*.2,sy+sr*.24,sr*.3,sr*.2);c.fill();
-    /* 豉油波浪 */
-    c.strokeStyle="rgba(122,66,20,.8)";c.lineWidth=3.6;
-    c.beginPath();c.moveTo(sx-sr*.66,sy-sr*.52);
-    c.quadraticCurveTo(sx,sy-sr*.78,sx+sr*.66,sy-sr*.5);c.stroke();
-    gloss(c,sx-sr*.36,sy-sr*.44,sr*.34,sr*.17,.75,-.45);
-   }
-   /* 龙头：眼睛 + 虾须 + 葱花角 */
-   var hx2=104,hy2=-76-Math.sin(ts*9)*26;
-   c.strokeStyle="#e8734a";c.lineWidth=4.4;c.lineCap="round";
-   c.beginPath();c.moveTo(hx2+30,hy2-8);
-   c.quadraticCurveTo(hx2+66,hy2-30+Math.sin(ts*11)*7,hx2+88,hy2-12);c.stroke();
-   c.beginPath();c.moveTo(hx2+32,hy2+6);
-   c.quadraticCurveTo(hx2+64,hy2+16+Math.cos(ts*10)*6,hx2+84,hy2+2);c.stroke();
-   c.fillStyle="#fff";ell(c,hx2+18,hy2-14,10.5,12);c.fill();
-   c.fillStyle="#2b1608";ell(c,hx2+21,hy2-13,5.4,6.8);c.fill();
-   c.fillStyle="#fff";ell(c,hx2+19,hy2-16.4,2.1,2.6);c.fill();
-   c.strokeStyle="#7a4a12";c.lineWidth=4.6;
-   c.beginPath();c.moveTo(hx2+2,hy2-30);c.lineTo(hx2+30,hy2-22);c.stroke();
-   c.strokeStyle="#8a2d12";c.lineWidth=4;
-   c.beginPath();c.arc(hx2+22,hy2+14,15,.1*Math.PI,.72*Math.PI);c.stroke();
-   c.fillStyle="#fff";c.beginPath();
-   c.moveTo(hx2+30,hy2+16);c.lineTo(hx2+37,hy2+17);c.lineTo(hx2+32,hy2+25);
-   c.closePath();c.fill();
-   c.fillStyle="#3f9e4d";
-   [[hx2-16,hy2-38,.5],[hx2+2,hy2-44,-.4]].forEach(function(p){
-    c.save();c.translate(p[0],p[1]);c.rotate(p[2]);
-    rr(c,-11,-4,22,8,4);c.fill();c.restore();});
-   steamPuff(c,20,-150,.95,.42*fade);
   }else if(z.type==="custardpool"){ /* 流心池：黏脚减速 + 持续烫伤 */
    if(z.t>z.delay){
     if(Math.random()<dt*12)
@@ -4535,6 +4487,12 @@ function updateFighter(f,foe,inp,dt){
   }
  }
  var stunned=f.hitstun>0||f.frozenT>0||f.cagedT>0;
+ /* 肠粉滑行中断：冲刺中按普攻或跳跃立刻收招（距离不变，收招减速同自然结束），
+    随后本帧正常走普攻/跳跃逻辑；只限玩家操作，电脑打法不变 */
+ if(f.player===1&&f.ultKind==="slide"&&!stunned&&(inp.atk||inp.jump)){
+  endUlt(f);f.vx*=.42;f.squash=Math.min(f.squash,.18);
+  burst(f.x,f.y-14,"rgba(255,255,255,.85)",7,2.6);
+ }
  if(f.frozenT>0&&f.onGround)f.vx*=Math.pow(.0001,dt);
  if(f.chiliT>0&&Math.random()<dt*30)
   G.particles.push({x:f.x+(Math.random()-.5)*52,y:f.y-14-Math.random()*70,
@@ -6239,6 +6197,74 @@ function drawZones(c,t){
     c.stroke();
    }
    steamPuff(c,0,-wh-26,.9,.4*fade);
+  }else if(z.type==="dragon"){ /* 肠粉长龙：实体粉皮龙卷横扫 */
+   c.translate(z.x,z.y);c.scale(z.dir,1);c.globalAlpha=fade;
+   var denv=Math.min(1,z.t/.16)*Math.min(1,Math.max(0,(z.dur-z.t)/.3));
+   /* 地面酱油渍 + 蒸汽 */
+   c.fillStyle="rgba(122,66,20,.4)";ell(c,0,4,150*denv,15);c.fill();
+   c.fillStyle="rgba(255,255,255,.35)";ell(c,-30,0,110*denv,10);c.fill();
+   /* 龙身：粉皮卷节节相连，波浪起伏 */
+   for(var si=9;si>=0;si--){
+    var sx=96-si*24;
+    var sy=-58-Math.sin(ts*9+si*1.05)*26-(si===0?14:0);
+    var sr=(si===0?47:38-Math.abs(si-3)*2.4)*denv;
+    var sg4=c.createRadialGradient(sx-sr*.36,sy-sr*.4,4,sx,sy,sr*1.15);
+    sg4.addColorStop(0,"#ffffff");sg4.addColorStop(.55,"#f7efdc");sg4.addColorStop(1,"#d9c49a");
+    c.fillStyle=sg4;ell(c,sx,sy,sr,sr*.86);c.fill();
+    c.strokeStyle="rgba(176,140,90,.75)";c.lineWidth=2.8;ell(c,sx,sy,sr,sr*.86);c.stroke();
+    /* 卷层弧线 + 透出的虾仁粉 */
+    c.strokeStyle="rgba(190,160,110,.6)";c.lineWidth=2.4;c.lineCap="round";
+    c.beginPath();c.arc(sx,sy,sr*.62,.5,4.4);c.stroke();
+    c.fillStyle="rgba(255,120,110,.55)";
+    ell(c,sx-sr*.2,sy+sr*.24,sr*.3,sr*.2);c.fill();
+    /* 豉油波浪 */
+    c.strokeStyle="rgba(122,66,20,.8)";c.lineWidth=3.6;
+    c.beginPath();c.moveTo(sx-sr*.66,sy-sr*.52);
+    c.quadraticCurveTo(sx,sy-sr*.78,sx+sr*.66,sy-sr*.5);c.stroke();
+    gloss(c,sx-sr*.36,sy-sr*.44,sr*.34,sr*.17,.75,-.45);
+   }
+   /* 粉皮龙卷飘带：三条粉皮带绕龙身螺旋横扫，葱花虾仁随卷飞舞 */
+   c.lineCap="round";
+   for(var rb=0;rb<3;rb++){
+    c.strokeStyle=rb===1?"rgba(232,147,12,.5)":"rgba(255,252,244,.62)";
+    c.lineWidth=(10-rb*2.2)*denv;
+    c.beginPath();
+    for(var rx=-126;rx<=116;rx+=12){
+     var ry=-58-Math.sin(ts*9+(96-rx)/24*1.05)*26+
+            Math.sin(ts*15+rx*.055+rb*2.1)*34*denv;
+     if(rx===-126)c.moveTo(rx,ry);else c.lineTo(rx,ry);
+    }
+    c.stroke();
+    c.strokeStyle="rgba(176,140,90,.45)";c.lineWidth=1.8*denv;c.stroke();
+   }
+   for(var gb=0;gb<9;gb++){
+    var ga=ts*7+gb*2.4,gx2=-104+gb*26+Math.sin(ga)*10;
+    var gy2=-58-Math.sin(ts*9+(96-gx2)/24*1.05)*26+Math.cos(ga)*42*denv;
+    c.fillStyle=gb%3?"#3f9e4d":"rgba(255,120,110,.85)";
+    ell(c,gx2,gy2,(gb%3?5.4:6.4)*denv,(gb%3?3.2:4.6)*denv);c.fill();
+   }
+   /* 龙头：眼睛 + 虾须 + 葱花角 */
+   var hx2=104,hy2=-76-Math.sin(ts*9)*26;
+   c.strokeStyle="#e8734a";c.lineWidth=4.4;c.lineCap="round";
+   c.beginPath();c.moveTo(hx2+30,hy2-8);
+   c.quadraticCurveTo(hx2+66,hy2-30+Math.sin(ts*11)*7,hx2+88,hy2-12);c.stroke();
+   c.beginPath();c.moveTo(hx2+32,hy2+6);
+   c.quadraticCurveTo(hx2+64,hy2+16+Math.cos(ts*10)*6,hx2+84,hy2+2);c.stroke();
+   c.fillStyle="#fff";ell(c,hx2+18,hy2-14,10.5,12);c.fill();
+   c.fillStyle="#2b1608";ell(c,hx2+21,hy2-13,5.4,6.8);c.fill();
+   c.fillStyle="#fff";ell(c,hx2+19,hy2-16.4,2.1,2.6);c.fill();
+   c.strokeStyle="#7a4a12";c.lineWidth=4.6;
+   c.beginPath();c.moveTo(hx2+2,hy2-30);c.lineTo(hx2+30,hy2-22);c.stroke();
+   c.strokeStyle="#8a2d12";c.lineWidth=4;
+   c.beginPath();c.arc(hx2+22,hy2+14,15,.1*Math.PI,.72*Math.PI);c.stroke();
+   c.fillStyle="#fff";c.beginPath();
+   c.moveTo(hx2+30,hy2+16);c.lineTo(hx2+37,hy2+17);c.lineTo(hx2+32,hy2+25);
+   c.closePath();c.fill();
+   c.fillStyle="#3f9e4d";
+   [[hx2-16,hy2-38,.5],[hx2+2,hy2-44,-.4]].forEach(function(p){
+    c.save();c.translate(p[0],p[1]);c.rotate(p[2]);
+    rr(c,-11,-4,22,8,4);c.fill();c.restore();});
+   steamPuff(c,20,-150,.95,.42*fade);
   }else if(z.type==="custardpool"){
    var pFade=Math.min(1,Math.max(0,(z.t-z.delay)/.4))*Math.min(1,Math.max(0,(z.dur-z.t)/.5));
    c.translate(z.x,z.y);c.globalAlpha=.94*pFade;
