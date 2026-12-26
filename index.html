@@ -29,6 +29,9 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:n
 .mbtn{position:relative;text-align:left;padding:9px 18px;background:linear-gradient(90deg,rgba(74,32,14,.82),rgba(40,16,7,.62));border:2px solid rgba(255,210,31,.45);border-radius:14px;transition:transform .12s,background .12s;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .mbtn:hover,.mbtn:focus-visible{transform:translateX(8px) scale(1.02);background:linear-gradient(90deg,#ffd21f,#ffb020);color:#3a1503;outline:none}
 .mbtn .t{display:block;font-size:clamp(17px,2.2vw,23px);font-weight:900;letter-spacing:.08em;line-height:1.25}
+/* 主页四个模式按钮统一线条图标：同一线宽、同一颜色（随按钮白字），只换图形 */
+.mode-row .mbtn.primary .t{display:flex;align-items:center;justify-content:center;gap:7px}
+.mbtn .ico{width:1.02em;height:1.02em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .mbtn .d{display:block;font-size:12px;opacity:.75;letter-spacing:.2em;margin-top:2px;line-height:1.3}
 .mbtn.primary{clip-path:none;border-radius:16px;text-align:center;padding:11px 18px 10px;background:linear-gradient(180deg,#ffe45c,#ffb020 60%,#ff8a1a);color:#fff7ea;border:3px solid #fff3c4;box-shadow:0 7px 0 #9c4a05,0 18px 36px rgba(0,0,0,.55);animation:startPulse 1.6s ease-in-out infinite;text-shadow:1px 0 0 rgba(90,38,4,.85),-1px 0 0 rgba(90,38,4,.85),0 1px 0 rgba(90,38,4,.85),0 -1px 0 rgba(90,38,4,.85),0 3px 0 rgba(90,38,4,.6)}
 .mbtn.primary .t{font-size:clamp(22px,3vw,30px);letter-spacing:.18em}
@@ -233,6 +236,8 @@ body.fs #fsBtn .ico-exit{display:block}
 .stats{margin-top:14px;background:rgba(0,0,0,.28);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 22px}
 .stat{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
 .stat .bar{flex:1;height:9px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.stat .stat-num{flex:0 0 44px;text-align:right;font-size:16px;font-weight:900;color:#ffd21f;font-variant-numeric:tabular-nums;line-height:1}
+.stat .stat-num small{font-size:11px;font-weight:700;color:#ffcf9e}
 .stat .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8a1e,#ffd21f)}
 .spec-line{grid-column:1/-1;font-size:13px;color:#ffe2b8}
 .spec-line b{color:#ffd21f}
@@ -321,6 +326,8 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
 #rotateHint{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:8;background:rgba(20,8,4,.65);padding:6px 16px;border-radius:999px;font-size:13px;letter-spacing:.1em;display:none;white-space:nowrap}
 /* ---------- 结算 / 暂停 ---------- */
 #pause .panel{width:min(560px,94vw);text-align:center}
+.pause-keys{margin-top:16px;font-size:13px;color:#ffcf9e;letter-spacing:.06em;line-height:2}
+.pause-keys kbd{margin:0 3px}
 /* 结算左右分栏：左胜利立绘完整露出，右胜利文字与数据，底部按钮不动 */
 #result .panel{width:min(680px,94vw);text-align:center}
 .result-main{display:flex;align-items:center;gap:clamp(10px,3vw,26px);text-align:left}
@@ -560,12 +567,12 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
   <div class="sub">点 心 格 斗 · 击 飞 出 界</div>
   <nav class="menu-btns">
     <div class="mode-row">
-      <button class="mbtn primary" id="btnQuick"><span class="t">▶ 快速对战</span><span class="d">选角选场打一把</span></button>
-      <button class="mbtn primary arcade" id="btnArcade"><span class="t">🏯 闯关模式</span><span class="d" id="arcadeSub">8关守关逐关挑战</span></button>
+      <button class="mbtn primary" id="btnQuick"><span class="t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.8 13.4h6L9.4 21.5l8.4-11h-6.1z"/></svg>快速对战</span><span class="d">选角选场打一把</span></button>
+      <button class="mbtn primary arcade" id="btnArcade"><span class="t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21.5v-18M5.5 4h11.8l-2.6 4 2.6 4H5.5"/></svg>闯关模式</span><span class="d" id="arcadeSub">8关守关逐关挑战</span></button>
     </div>
     <div class="mode-row">
-      <button class="mbtn primary training" id="btnTraining"><span class="t">🥋 训练场</span><span class="d">木桩陪练 · 无限能量</span></button>
-      <button class="mbtn primary achieve" id="btnAchieve"><span class="t">🏆 成就</span><span class="d" id="achieveSub">称号与进度</span></button>
+      <button class="mbtn primary training" id="btnTraining"><span class="t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.1"/></svg>训练场</span><span class="d">木桩陪练 · 无限能量</span></button>
+      <button class="mbtn primary achieve" id="btnAchieve"><span class="t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3.8h9V9a4.5 4.5 0 0 1-9 0zM7.5 5.2H4.6a2.9 2.9 0 0 0 3.1 3.9M16.5 5.2h2.9a2.9 2.9 0 0 1-3.1 3.9M12 13.5v4.2M8.8 20.8h6.4M12 17.7v3.1"/></svg>成就</span><span class="d" id="achieveSub">称号与进度</span></button>
     </div>
     <div class="menu-diff"><span class="lab">难度</span>
       <button data-diff="easy">简单</button>
@@ -574,7 +581,7 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
     </div>
     <div class="sub-row">
       <button class="mbtn" id="btnHow"><span class="t">玩法说明</span><span class="d">操作与规则</span></button>
-      <button class="mbtn" id="btnNews"><span class="t">更新公告</span><span class="d">1.0–1.8 合集</span></button>
+      <button class="mbtn" id="btnNews"><span class="t">更新公告</span><span class="d">1.0–1.9 合集</span></button>
     </div>
     <button class="mbtn" id="btnSettings"><span class="t">设置</span><span class="d">音量 · 震屏 · 绝技特写 · 战绩</span></button>
   </nav>
@@ -661,7 +668,7 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
       <div class="box"><h3>手机操作</h3>
         <div>左下角方向键移动，速降键在方向键上方；右下角大圆键攻击，跳跃、小技能、格挡绕攻击键弧形排布；绝技键在格挡上方，能量满格时金光亮起，点它释放绝技。</div>
         <div>点右上角「全屏」进入横屏全屏，再点「退出」恢复；横屏游玩体验更佳。</div>
-        <div>电脑难度越高，反应越快、越会格挡与回场。</div>
+        <div>简单电脑不会格挡；普通与困难电脑会格挡你的攻击并反击，困难概率更高、反应更快，普通低一档。</div>
       </div>
       <div class="box"><h3>规则</h3>
         <div>每人 3 条命，限时 3 分钟。被击出场外扣 1 命并在中央复活；时间到时命多者胜，命相同则百分比低者胜。</div>
@@ -755,7 +762,7 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
   <div class="news-panel">
     <div class="news-head">
       <h2 id="newsTitle">更新公告</h2>
-      <div class="hint">1.0–1.8 版本记录 · 上下滑动查看</div>
+      <div class="hint">1.0–1.9 版本记录 · 上下滑动查看</div>
       <button id="newsCloseX" aria-label="关闭更新公告">✕</button>
     </div>
     <div class="news-body" id="newsBody">
@@ -840,6 +847,15 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
           <li>• 新增成就称号：六个称号解锁，结算页显示</li>
         </ul>
       </div>
+      <div class="news-ver">
+        <h3>《饮茶大乱斗》1.9 更新</h3>
+        <ul>
+          <li>• 优化AI行为逻辑：中等和困难电脑将会更频繁的使用格挡反击</li>
+          <li>• 选人页优化：属性条新增数字标注</li>
+          <li>• 主页优化：优化主页四个按钮图标UI</li>
+          <li>• 暂停菜单优化：新增快捷键提示</li>
+        </ul>
+      </div>
     </div>
     <div class="news-foot"><button class="big-btn" id="newsClose">关闭</button></div>
   </div>
@@ -875,6 +891,7 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
       <button class="ghost-btn" id="btnPauseSettings">设置</button>
       <button class="ghost-btn" id="btnQuit">返回主页</button>
     </div>
+    <div class="pause-keys">键盘快捷键：<kbd>R</kbd> 重新开始 · <kbd>H</kbd> 回主页 · <kbd>Esc</kbd> 继续战斗</div>
   </div>
 </section>
 
@@ -940,11 +957,13 @@ var STAGES=[
  {id:"rooftop",name:"茶楼屋顶",tag:"晾衣绳 · 水塔 · 烟囱高台 · 鸽子飞过"},
  {id:"nightmarket",name:"港式夜市",tag:"高低摊棚错落 · 霓虹招牌会掉落"}
 ];
+/* block 格挡玩家攻击的概率（简单不格挡，普通低一档，困难更高，守关者最高）；
+   guardDelay 格挡反应延迟（秒），counterP 格挡成功后反击概率，counterDelay 反击出手延迟 */
 var DIFF={
- easy:{label:"简单",react:320,aggro:.38,block:.10,speedMul:.78,rec:.7},
- normal:{label:"普通",react:190,aggro:.62,block:.30,speedMul:.92,rec:.9},
- hard:{label:"困难",react:95,aggro:.9,block:.55,speedMul:1.0,rec:1},
- boss:{label:"守关者",react:55,aggro:1,block:.68,speedMul:1.09,rec:1}
+ easy:{label:"简单",react:320,aggro:.38,block:0,guardDelay:0,counterP:0,counterDelay:0,speedMul:.78,rec:.7},
+ normal:{label:"普通",react:190,aggro:.62,block:.40,guardDelay:.012,counterP:.72,counterDelay:.30,speedMul:.92,rec:.9},
+ hard:{label:"困难",react:95,aggro:.9,block:.65,guardDelay:0,counterP:.92,counterDelay:.17,speedMul:1.0,rec:1},
+ boss:{label:"守关者",react:55,aggro:1,block:.76,guardDelay:0,counterP:.97,counterDelay:.13,speedMul:1.09,rec:1}
 };
 var state={screen:"menu",mode:"quick",diff:"normal",selP1:0,selP2:1,activeTab:1,stage:0,
  arcadeLevel:1,arcadePendingLevel:1,arcadeFresh:false};
@@ -2932,7 +2951,8 @@ function makeFighter(charIdx,player,x,facing){
   combo:0,comboT:0,comboPop:0,comboBreakT:0,pctPop:0,ko:0,dmgDealt:0,steamer:false,dead:false,respawnT:0,
   chiliT:0,freezeNext:false,frozenT:0,chopsticks:0,energy:0,ult2:null,cagedT:0,poolT:0,ultWait:0,
   ultFxUntil:0,ultFxDone:true,ultKillUntil:0,
-  aiT:0,aiMove:0,aiJump:false,aiAtk:false,aiSpec:false,aiBlock:false,aiUlt:false};
+  aiT:0,aiMove:0,aiJump:false,aiAtk:false,aiSpec:false,aiBlock:false,aiUlt:false,
+  aiGuardT:0,aiGuardWait:0,aiGuardCd:0,aiCounterT:0};
 }
 var trainInfinite=true; /* 训练场无限能量开关（默认开，方便测绝技） */
 function startBattle(){
@@ -3068,6 +3088,13 @@ function applyHit(att,def,dmg,kb,angleUp){
  def.onGround=false;
  def.hitstun=armored?0:(blocked?.12:Math.min(.85,.22+def.percent/260));
  def.flash=.14;def.squash=.7;def.pctPop=1;
+ /* AI 格挡反击：普通/困难电脑挡下玩家攻击后，按难度概率排一次反击（简单不格挡也不反击） */
+ if(blocked&&def.player===2&&att.player===1&&!G.training&&def.aiCounterT===0&&
+    DIFF[G.diffKey].counterP>0&&Math.random()<DIFF[G.diffKey].counterP){
+  def.aiCounterT=DIFF[G.diffKey].counterDelay;
+  def.aiGuardT=0;def.aiGuardWait=0;def.aiBlock=false;
+  floatText(def.x,def.y-152,"格挡反击！","#9be8ff",24);
+ }
  if(!blocked){
   att.combo=att.comboT>0?att.combo+1:1;att.comboT=COMBO_WINDOW;att.comboPop=1;
   /* 战绩：玩家最高连击实时刷新保存，破纪录时飘字庆祝一次（训练场不计） */
@@ -4142,7 +4169,8 @@ function hazardThreat(f){
    var mv2=f.x<hz.x?-1:1;
    if(Math.abs(f.x-hz.x)<16)mv2=f.x<640?-1:1;
    var close=hz.phase==="active"&&hz.y+96>f.y-190&&Math.abs(f.x-hz.x)<72;
-   return{move:mv2,block:close&&f.onGround};
+   /* 简单电脑不格挡（机关也只躲不挡），普通以上才举盾硬吃招牌 */
+   return{move:mv2,block:close&&f.onGround&&G.diffKey!=="easy"};
   }
  }else{ /* pigeon：同高度才需要躲，飞近时起跳越过 */
   if(Math.abs((f.y-52)-hz.laneY)<86){
@@ -4318,6 +4346,12 @@ addEventListener("keydown",function(e){
  if(!keys[k])pressed[k]=true;
  keys[k]=true;
  if((k==="escape"||k==="p")&&state.screen==="battle")togglePause();
+ /* 暂停菜单快捷键：R 重新开始 · H 回主页 · Esc/P 继续战斗（与上一段互斥，一次按键只切换一次） */
+ else if(state.screen==="pause"){
+  if(k==="escape"||k==="p")togglePause();
+  else if(k==="r"){paused=false;sfx("ui");startBattle();}
+  else if(k==="h"){paused=false;sfx("ui");G=null;showScreen("menu");}
+ }
  if(k==="enter"&&state.screen==="menu"&&!newsOpen)startMode("quick");
 });
 addEventListener("keyup",function(e){keys[e.key.toLowerCase()]=false;});
@@ -4560,9 +4594,7 @@ function cpuInput(f,foe,dt){
            wantsSpec&&Math.random()<.75){
    /* 稳健/全能：等对手出手，技能反击 */
    f.aiSpec=true;f.aiMove=toFoe;
-  }else if(foe.atkT>0&&dist<150&&Math.random()<pd.block&&!wantsSpec){
-   f.aiBlock=true;
-  }else if(dist>96){
+  }else if(dist>96){ /* 格挡不在决策节拍里掷骰，改到函数末尾逐帧判定（见格挡反击） */
    /* 按理想距离走位：太近退避、太远追击、刚好就游走等机会 */
    if(dist<prof.prefDist-45&&Math.random()<prof.retreat){
     f.aiMove=retreatDir;
@@ -4631,6 +4663,71 @@ function cpuInput(f,foe,dt){
  inp.ult=f.aiUlt;f.aiUlt=false;
  inp.block=f.aiBlock;
  if(f.aiDown){inp.down=true;f.aiDown=false;}
+ /* ===== 格挡反击（逐帧判定，不等决策节拍）=====
+    简单不格挡；普通概率低、反应慢一拍、反击出手慢；困难概率高、立刻举盾、反击快。
+    性格 blockMul 再修正概率（稳健/全能更爱挡，莽夫不爱挡）。 */
+ f.aiGuardCd=Math.max(0,f.aiGuardCd-dt);
+ var gdx=foe.x-f.x,gdist=Math.abs(gdx),gdy=foe.y-f.y;
+ if(offStage){f.aiGuardT=0;f.aiGuardWait=0;f.aiCounterT=0;}
+ if(f.aiCounterT!==0){
+  /* 已挡下攻击：保持格挡姿态等反击时机，出手瞬间松盾朝对手压一步 */
+  f.aiCounterT-=dt;
+  f.facing=gdx>=0?1:-1;
+  if(f.aiCounterT<=-.6){f.aiCounterT=0;} /* 被连段压住太久，反击作废 */
+  else if(f.aiCounterT<=0&&f.hitstun<=0&&f.cagedT<=0&&!f.ultKind&&!f.ult2){
+   f.aiCounterT=0;
+   inp.block=false;f.block=false;
+   inp.jump=false;inp.down=false;inp.ult=false;
+   inp.left=gdx<0;inp.right=gdx>=0;
+   if(gdist>175&&cpuWantsSpec(f,foe,gdist,gdy)){inp.spec=true;inp.atk=false;}
+   else{inp.atk=true;inp.spec=false;}
+   f.aiGuardCd=Math.max(f.aiGuardCd,.35);
+  }else{
+   inp.left=inp.right=inp.jump=inp.down=inp.atk=inp.spec=inp.ult=false;
+   inp.block=true;
+  }
+ }else if(pd.block>0&&f.onGround&&f.hitstun<=0&&f.cagedT<=0&&f.atkT<=0&&
+          !f.ultKind&&!f.ult2&&!offStage){
+  var guardHold={normal:.36,hard:.48,boss:.54}[G.diffKey]||.36;
+  if(f.aiGuardWait>0){
+   f.aiGuardWait-=dt;
+   if(f.aiGuardWait<=0){f.aiGuardWait=0;f.aiGuardT=guardHold;}
+   else inp.left=inp.right=inp.jump=inp.down=inp.atk=inp.spec=inp.ult=false; /* 举盾前一拍不乱动 */
+  }
+  if(f.aiGuardT<=0&&f.aiGuardWait<=0&&f.aiGuardCd<=0){
+   var toward=(gdx<0&&foe.facing>0)||(gdx>0&&foe.facing<0),threat=false; /* 对手正朝向自己 */
+   if(Math.abs(gdy)<140){
+    if(foe.atkT>.15&&gdist<=190&&toward)threat=true;          /* 普攻/投掷起手 */
+    else if(foe.dashT>0&&gdist<=370&&toward)threat=true;      /* 突进小技能 */
+    else if(foe.spinT>0&&gdist<=195)threat=true;              /* 原地旋转 */
+    else if(foe.ultKind==="combo"&&gdist<=350&&toward)threat=true;
+    else if(foe.ultKind==="slam"&&gdist<=310)threat=true;
+    else if((foe.ultKind==="fountain"||foe.ultKind==="tornado")&&gdist<=215)threat=true;
+   }
+   if(!threat){
+    for(var pi=0;pi<G.projectiles.length;pi++){var pj=G.projectiles[pi];
+     if(pj.owner===foe&&Math.abs(pj.x-f.x)<230&&Math.abs(pj.y-(f.y-56))<95&&
+        (f.x-pj.x)*pj.vx>0){threat=true;break;}
+    }
+   }
+   if(threat){
+    /* 每次威胁只掷一次骰，冷却内不再重掷，概率才算得准 */
+    f.aiGuardCd={normal:.62,hard:.48,boss:.42}[G.diffKey]||.62;
+    if(Math.random()<pd.block){
+     if(d.guardDelay>0)f.aiGuardWait=d.guardDelay;
+     else f.aiGuardT=guardHold;
+     inp.left=inp.right=inp.jump=inp.down=inp.atk=inp.spec=inp.ult=false; /* 决定格挡就取消当帧动作 */
+    }
+   }
+  }
+  if(f.aiGuardT>0){
+   f.aiGuardT-=dt;
+   f.facing=gdx>=0?1:-1;
+   inp.left=inp.right=inp.jump=inp.down=inp.atk=inp.spec=inp.ult=false;
+   inp.block=true;f.block=true; /* 本帧立刻生效，挡得住已经挥出的攻击 */
+  }
+ }
+ if(pd.block<=0)inp.block=false; /* 简单绝不格挡：兜底清掉任何来源的格挡输入 */
  /* 站着不动时也面朝对手（退避后转身放技能不打反方向） */
  if(f.aiMove===0&&f.onGround&&f.atkT<=0&&!f.ultKind&&!f.block&&
     Math.abs(foe.x-f.x)>24)f.facing=foe.x>f.x?1:-1;
@@ -6055,10 +6152,10 @@ function refreshSelect(){
  });
  var ch=CHARS[state.mode==="arcade"||state.activeTab===1?state.selP1:state.selP2];
  function statRow(label,v){
-  return '<div class="stat"><span>'+label+'</span><div class="bar"><div class="fill" style="width:'+(v*10)+'%"></div></div><span>'+v+'</span></div>';
+  return '<div class="stat"><span>'+label+'</span><div class="bar"><div class="fill" style="width:'+(v*10)+'%"></div></div><span class="stat-num">'+v+'<small> / 10</small></span></div>';
  }
  document.getElementById("statBox").innerHTML=
-  statRow("力量",ch.power)+statRow("速度",ch.speed)+statRow("体重",ch.weight)+
+  statRow("力量",ch.power)+statRow("速度",ch.speed)+statRow("重量",ch.weight)+
   '<div class="spec-line"><b>'+ch.name+'</b> · 小技能「'+ch.specName+'」：'+ch.specDesc+
   (state.mode!=="arcade"&&state.activeTab===2?(state.mode==="training"?"（木桩）":"（电脑使用）"):"")+"</div>"+
   '<div class="spec-line">绝技「<b>'+ch.ult+'</b>」：'+ch.ultDesc+'（能量满格释放）</div>'+
