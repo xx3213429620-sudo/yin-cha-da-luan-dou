@@ -186,13 +186,34 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
 @media (prefers-reduced-motion:reduce){.tbtn{transition:none}}
 #rotateHint{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:8;background:rgba(20,8,4,.65);padding:6px 16px;border-radius:999px;font-size:13px;letter-spacing:.1em;display:none;white-space:nowrap}
 /* ---------- 结算 / 暂停 ---------- */
-#result .panel,#pause .panel{width:min(560px,94vw);text-align:center}
-#winTitle{font-family:"ZCOOL KuaiLe",sans-serif;font-size:clamp(38px,8vw,60px);color:#ffd21f;text-shadow:0 4px 0 #7a1408;margin:4px 0}
-#winSub{color:#ffcf9e;letter-spacing:.2em;margin-bottom:8px}
-#winCanvas{width:150px;height:auto}
-.score-table{display:flex;justify-content:center;gap:34px;margin:12px 0 4px;font-size:14px}
-.score-table .col div{margin:3px 0;color:#ffe2b8}
+#pause .panel{width:min(560px,94vw);text-align:center}
+/* 结算左右分栏：左胜利立绘完整露出，右胜利文字与数据，底部按钮不动 */
+#result .panel{width:min(680px,94vw);text-align:center}
+.result-main{display:flex;align-items:center;gap:clamp(10px,3vw,26px);text-align:left}
+.result-art{flex:0 1 238px;min-width:0}
+#winCanvas{display:block;width:100%;height:auto}
+.result-info{flex:1 1 auto;min-width:0}
+#winTitle{font-family:"ZCOOL KuaiLe",sans-serif;font-size:clamp(30px,6.4vw,54px);line-height:1.15;color:#ffd21f;text-shadow:0 4px 0 #7a1408;margin:0 0 4px}
+#winSub{color:#ffcf9e;letter-spacing:.14em;line-height:1.5}
+.score-table{display:flex;gap:clamp(16px,4vw,36px);margin:14px 0 2px;font-size:14px}
+.score-table .col div{margin:3px 0;color:#ffe2b8;white-space:nowrap}
+.score-table .col div:first-child{white-space:normal}
 .score-table .col b{color:#fff;font-size:18px}
+/* 竖屏窄宽：立绘收窄、字号收小，左右分栏不挤爆 */
+@media (max-width:640px){
+ .result-art{flex-basis:118px}
+ #winTitle{font-size:clamp(25px,7.2vw,34px)}
+ #winSub{font-size:13px;letter-spacing:.08em}
+ .score-table{gap:14px;font-size:13px;margin-top:10px}
+ .score-table .col b{font-size:16px}
+}
+/* 手机横屏矮高：整框高度装得下，不再溢出滚动切掉立绘顶部 */
+@media (orientation:landscape) and (max-height:540px){
+ #result .panel{padding:12px 20px 14px}
+ .result-art{flex-basis:min(218px,52dvh)}
+ #winTitle{font-size:clamp(30px,11dvh,46px)}
+ .score-table{margin-top:10px}
+}
 /* 竖屏主页：标题收小在顶部、控件紧凑沉底，中间整幅茶楼画面完整露出不被遮挡 */
 @media (max-aspect-ratio:1/1){
   #menu{justify-content:flex-start;padding:calc(12px + env(safe-area-inset-top,0px)) 6vw 0}
@@ -428,13 +449,17 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
   </div>
 </section>
 
-<!-- 结算 -->
+<!-- 结算：左立绘、右文字与数据，下方按钮 -->
 <section class="screen panel-screen" id="result">
   <div class="panel">
-    <canvas id="winCanvas" width="300" height="300"></canvas>
-    <div id="winTitle">烧卖 胜利！</div>
-    <div id="winSub">茶楼之王诞生</div>
-    <div class="score-table" id="scoreTable"></div>
+    <div class="result-main">
+      <div class="result-art"><canvas id="winCanvas" width="380" height="320" role="img" aria-label="胜利角色立绘"></canvas></div>
+      <div class="result-info">
+        <div id="winTitle">烧卖 胜利！</div>
+        <div id="winSub">茶楼之王诞生</div>
+        <div class="score-table" id="scoreTable"></div>
+      </div>
+    </div>
     <div class="row-btns">
       <button class="ghost-btn" id="btnHome">返回主页</button>
       <button class="ghost-btn" id="btnReselect">换角色</button>
@@ -2222,6 +2247,8 @@ function drawPlatforms(c,stageIdx,t){
 /* ================= 战斗引擎 ================= */
 var G=null;
 var COMBO_WINDOW=1.25; /* 连击续连窗口（秒），超时断连清零 */
+var COYOTE_TIME=.12; /* 土狼时间：走出平台边缘后 120ms 内按跳仍算地面跳 */
+var JUMP_BUFFER_TIME=.15; /* 跳跃缓冲：落地前 150ms 内按跳，落地立刻起跳（仅跳跃，不做其他预输入） */
 function comboGrade(n){
  if(n>=12)return{tier:4,title:"饮茶宗师",col:"#ffe45c"};
  if(n>=8)return{tier:3,title:"势如破竹",col:"#ff9d16"};
@@ -2240,7 +2267,7 @@ function steamTrail(x,y,n,spread){
 function makeFighter(charIdx,player,x,facing){
  var ch=CHARS[charIdx];
  return {ch:ch,charIdx:charIdx,player:player,x:x,y:300,vx:0,vy:0,facing:facing,
-  percent:0,stocks:3,onGround:false,jumps:2,atkT:0,atkCD:0,specCD:0,spinT:0,dashT:0,spinPhase:0,
+  percent:0,stocks:3,onGround:false,jumps:2,coyoteT:0,jumpBufT:0,atkT:0,atkCD:0,specCD:0,spinT:0,dashT:0,spinPhase:0,
   ultKind:null,ultT:0,ultElapsed:0,ultTick:0,ultHits:0,ultPhase:"",ultSteer:0,
   block:false,hitstun:0,invuln:0,hitDone:false,runPhase:0,squash:0,flash:0,
   combo:0,comboT:0,comboPop:0,comboBreakT:0,pctPop:0,ko:0,dmgDealt:0,steamer:false,dead:false,respawnT:0,
@@ -3011,6 +3038,7 @@ function updateFighter(f,foe,inp,dt){
   f.respawnT-=dt;
   if(f.respawnT<=0&&f.stocks>0){
    f.dead=false;f.x=640;f.y=150;f.vx=0;f.vy=0;f.percent=0;f.invuln=2.2;f.jumps=2;
+   f.coyoteT=0;f.jumpBufT=0;
    f.chiliT=0;f.freezeNext=false;f.frozenT=0;f.chopsticks=0;f.steamer=false;
    f.ultKind=null;f.ultT=0;f.ultPhase="";f.spinT=0;f.dashT=0;
    f.ult2=null;f.cagedT=0;f.poolT=0;
@@ -3041,10 +3069,16 @@ function updateFighter(f,foe,inp,dt){
  }else if(f.onGround&&f.dashT<=0){
   f.vx*=Math.pow(f.block?.00001:.02,dt);
  }
+ /* 被击飞/技能带起（向上速度大）不保留土狼时间 */
+ if(f.coyoteT>0&&f.vy<-3)f.coyoteT=0;
  if(inp.jump&&!stunned&&!f.block&&!f.ultKind&&!f.ult2){
-  if(f.onGround){f.vy=-13.3;f.onGround=false;f.jumps=1;f.squash=-.55;sfx("jump");burst(f.x,f.y,"rgba(255,240,210,.8)",6,2.2);}
+  if(f.onGround||f.coyoteT>0){ /* 地面跳（含土狼时间内） */
+   f.vy=-13.3;f.onGround=false;f.jumps=1;f.coyoteT=0;f.jumpBufT=0;f.squash=-.55;
+   sfx("jump");burst(f.x,f.y,"rgba(255,240,210,.8)",6,2.2);
+  }
   else if(f.jumps>0){f.vy=-11.9;f.jumps--;f.squash=-.55;sfx("djump");
    burst(f.x,f.y-6,"rgba(255,255,255,.95)",10,2.8);}
+  else if(f.player===1)f.jumpBufT=JUMP_BUFFER_TIME; /* 跳已用完：记缓冲，落地立刻起跳 */
  }
  /* 重力与速降 */
  var grav=.62;
@@ -3067,13 +3101,21 @@ function updateFighter(f,foe,inp,dt){
    /* 叉烧陨石坠落时砸穿目标地面上方的小平台 */
    if(f.ult2&&f.ult2.kind==="meteor"&&f.ult2.phase==="fall"&&p.y<f.ult2.targetY-4)continue;
    if(f.x>p.x-16&&f.x<p.x+p.w+16&&prevY<=p.y+2&&f.y>=p.y){
-    f.y=p.y;f.vy=0;f.onGround=true;f.jumps=2;
+    f.y=p.y;f.vy=0;f.onGround=true;f.jumps=2;f.coyoteT=0;
     if(f.ultKind==="slam"&&f.ultPhase==="slam")slamLand(f,foe);
+    else if(!wasGround&&f.jumpBufT>0&&!stunned&&!inp.block&&!f.ultKind&&!f.ult2){
+     /* 跳跃缓冲：落地前 150ms 内按过跳，落地立刻地面起跳 */
+     f.jumpBufT=0;f.vy=-13.3;f.onGround=false;f.jumps=1;f.squash=-.55;
+     sfx("jump");burst(f.x,f.y,"rgba(255,240,210,.8)",6,2.2);
+    }
     else if(!wasGround&&prevY<p.y-14){f.squash=.65;burst(f.x,f.y,"rgba(255,240,210,.7)",7,2.4);}
     break;
    }
   }
  }
+ /* 走出平台边缘（非跳跃/被击飞/技能离地）：启动土狼时间 */
+ if(wasGround&&!f.onGround&&f.player===1&&!stunned&&!f.ultKind&&!f.ult2&&
+    f.dashT<=0&&f.spinT<=0&&f.vy>=0)f.coyoteT=COYOTE_TIME;
  if(f.dashT>0){
   f.dashT-=dt;
   G.particles.push({x:f.x,y:f.y-52,vx:-f.facing*2,vy:0,life:.3,t:0,col:f.ch.theme,r:12});
@@ -3116,8 +3158,15 @@ function updateFighter(f,foe,inp,dt){
    else{f.chopsticks=Math.min(6,f.chopsticks+3);floatText(f.x,f.y-140,"筷子飞镖 ×3！攻击投掷","#ffe9a8",23);burst(f.x,f.y-60,"#ffe9a8",16,4);}
   }
  }
+ /* 土狼/跳跃缓冲计时（帧末扣减，窗口按真实毫秒走） */
+ if(f.coyoteT>0){
+  f.coyoteT-=dt;
+  if(f.coyoteT<=0){f.coyoteT=0;if(!f.onGround&&f.jumps>1)f.jumps=1;} /* 窗口过后地面跳失效，只剩二段跳 */
+ }
+ if(f.jumpBufT>0)f.jumpBufT=Math.max(0,f.jumpBufT-dt);
  /* 出界 */
  if(f.x<-265||f.x>W+265||f.y<-300||f.y>H+210){
+  f.coyoteT=0;f.jumpBufT=0;
   f.ultKind=null;f.ultT=0;f.ultPhase="";f.spinT=0;f.dashT=0;
   f.ult2=null;f.cagedT=0;f.poolT=0;
   f.chiliT=0;f.freezeNext=false;f.frozenT=0;f.chopsticks=0;f.steamer=false;
@@ -4832,13 +4881,14 @@ function showResult(){
  showScreen("result");
  var w=G.winner;
  var wc=document.getElementById("winCanvas").getContext("2d");
- wc.clearRect(0,0,300,300);
+ wc.clearRect(0,0,380,320);
  if(w>=0){
   var f=G.fighters[w];
-  var wsh=wc.createRadialGradient(150,266,3,150,266,80);
+  var wsh=wc.createRadialGradient(170,288,3,170,288,92);
   wsh.addColorStop(0,"rgba(0,0,0,.45)");wsh.addColorStop(1,"rgba(0,0,0,0)");
-  wc.fillStyle=wsh;wc.save();wc.translate(150,266);wc.scale(1,.2);ell(wc,0,0,80,80);wc.fill();wc.restore();
-  drawChar(wc,f.ch,150,262,1.7,1,{mood:"win",atk:.4});
+  wc.fillStyle=wsh;wc.save();wc.translate(170,288);wc.scale(1,.2);ell(wc,0,0,92,92);wc.fill();wc.restore();
+  /* 立绘居中偏左，出拳手套与头带飘带都留在画布内完整露出 */
+  drawChar(wc,f.ch,170,282,1.85,1,{mood:"win",atk:.4});
   if(state.mode==="arcade"){
    var lv=state.arcadeLevel;
    if(w===0&&lv>=8){
@@ -4860,8 +4910,8 @@ function showResult(){
     (w===0?"你":"电脑")+" 夺得茶楼之王";
   }
  }else{
-  drawChar(wc,CHARS[state.selP1],95,262,1.3,1,{mood:"normal"});
-  drawChar(wc,CHARS[state.selP2],205,262,1.3,-1,{mood:"normal"});
+  drawChar(wc,CHARS[state.selP1],108,282,1.35,1,{mood:"normal"});
+  drawChar(wc,CHARS[state.selP2],272,282,1.35,-1,{mood:"normal"});
   document.getElementById("winTitle").textContent=
    state.mode==="arcade"?"平局 · 未通关":"平局！";
   document.getElementById("winSub").textContent=
