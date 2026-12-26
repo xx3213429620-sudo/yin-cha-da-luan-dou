@@ -3116,14 +3116,12 @@ function applyHit(att,def,dmg,kb,angleUp){
   floatText(def.x,def.y-164,"大击飞！","#ff9d16",30);
   sfx("slowmo");
  }
- /* 绝技命中演出：窗口内第一次未被格挡命中 → 慢动作 + 招式名大字（不加命中光柱）；
-    之后 3.5 秒内把对手击飞出界算绝技击杀，触发全屏定格 */
+ /* 绝技命中演出：窗口内第一次未被格挡命中 → 只进慢动作，不显示招式名大字；
+    之后 3.5 秒内把对手击飞出界算绝技击杀，才显示「绝技击杀」+ 招式名大字并全屏定格 */
  if(!blocked&&att.ultFxUntil>G.realT&&G.phase==="fight"){
   att.ultKillUntil=G.realT+3.5;
   if(!att.ultFxDone){
    att.ultFxDone=true;
-   G.ultFx={t:0,dur:.95,att:att,x:def.x,y:def.y-56,
-    dir:def.x>=att.x?1:-1,kill:false};
    G.slowmo=Math.max(G.slowmo,.38);G.slowScale=.22;
    G.slowmoFx=Math.max(G.slowmoFx,.38);
    tone(58,.45,"sine",.36,-20);sfx("slowmo");
@@ -3281,7 +3279,7 @@ function executeUlt(f,foe){
  burst(f.x,f.y-56,f.ch.theme,26,6.5);
  burst(f.x+f.facing*40,f.y-64,"#ffe45c",14,5);
  G.shake=Math.max(G.shake,8);charSfx(f.ch.id,true);
- /* 绝技命中演出窗口：窗口内第一次未被格挡的命中触发慢动作+大字 */
+ /* 绝技命中窗口：窗口内第一次未被格挡的命中只触发慢动作；击杀才出大字 */
  f.ultFxUntil=G.realT+2.1;f.ultFxDone=false;f.ultKillUntil=0;
  if(!settings.cutin)floatText(f.x,f.y-156,"绝技 · "+f.ch.ult,"#ffe45c",29);
  var main=PLATFORMS[state.stage][0];
@@ -3906,7 +3904,7 @@ function updateFighter(f,foe,inp,dt){
     dir:f.vx!==0?(f.vx>0?1:-1):(f.x>=640?1:-1),combo:foe.combo};
    G.shake=5;sfx("slowmo");
   }else if(foe.ultKillUntil>G.realT){
-   /* 绝技击杀：全屏定格 0.45 秒，招式名大字再砸一次（决胜击飞已有最后一击特写，不叠加） */
+   /* 绝技击杀：全屏定格 0.45 秒，「绝技击杀」+ 招式名大字砸出（决胜击飞已有最后一击特写，不叠加） */
    G.ultFreeze=.45;
    G.ultFx={t:0,dur:1.05,att:foe,
     x:Math.max(70,Math.min(W-70,f.x)),y:Math.max(90,Math.min(H-90,f.y-56)),
@@ -5516,7 +5514,7 @@ function drawSlowmoFx(c){
  }
  c.restore();
 }
-/* 绝技命中大字：马善政书法体斜切入，占屏宽三分之一，末尾 0.5 秒淡出 */
+/* 绝技击杀大字：马善政书法体斜切入，占屏宽三分之一，末尾 0.5 秒淡出（绝技普通命中不出大字） */
 function drawUltNameFx(c){
  var fx=G.ultFx;if(!fx)return;
  var t=fx.t,ch=fx.att.ch;
@@ -5843,7 +5841,7 @@ function updateBattle(dt){
   }
   if(G.finalBlow.t>=G.finalBlow.dur)G.finalBlow=null;
  }
- /* 绝技命中大字走真实时间（慢动作不拖长演出）；绝技击杀定格期间世界完全静止 */
+ /* 绝技击杀大字走真实时间；绝技击杀定格期间世界完全静止 */
  if(G.ultFx){G.ultFx.t+=realDt;if(G.ultFx.t>=G.ultFx.dur)G.ultFx=null;}
  if(G.ultFreeze>0){G.ultFreeze-=realDt;return;}
  /* 绝技特写：演出用真实时间推进，战斗世界进入慢动作 */
