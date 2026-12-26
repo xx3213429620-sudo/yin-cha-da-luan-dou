@@ -30,7 +30,7 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:n
 .mbtn:hover,.mbtn:focus-visible{transform:translateX(8px) scale(1.02);background:linear-gradient(90deg,#ffd21f,#ffb020);color:#3a1503;outline:none}
 .mbtn .t{display:block;font-size:clamp(17px,2.2vw,23px);font-weight:900;letter-spacing:.08em;line-height:1.25}
 .mbtn .d{display:block;font-size:12px;opacity:.75;letter-spacing:.2em;margin-top:2px;line-height:1.3}
-.mbtn.primary{clip-path:none;border-radius:16px;text-align:center;padding:11px 18px 10px;background:linear-gradient(180deg,#ffe45c,#ffb020 60%,#ff8a1a);color:#3a1503;border:3px solid #fff3c4;box-shadow:0 7px 0 #9c4a05,0 18px 36px rgba(0,0,0,.55);animation:startPulse 1.6s ease-in-out infinite}
+.mbtn.primary{clip-path:none;border-radius:16px;text-align:center;padding:11px 18px 10px;background:linear-gradient(180deg,#ffe45c,#ffb020 60%,#ff8a1a);color:#fff7ea;border:3px solid #fff3c4;box-shadow:0 7px 0 #9c4a05,0 18px 36px rgba(0,0,0,.55);animation:startPulse 1.6s ease-in-out infinite;text-shadow:1px 0 0 rgba(90,38,4,.85),-1px 0 0 rgba(90,38,4,.85),0 1px 0 rgba(90,38,4,.85),0 -1px 0 rgba(90,38,4,.85),0 3px 0 rgba(90,38,4,.6)}
 .mbtn.primary .t{font-size:clamp(22px,3vw,30px);letter-spacing:.18em}
 .mbtn.primary .d{opacity:.85;font-weight:700}
 .mbtn.primary:hover,.mbtn.primary:focus-visible{background:linear-gradient(180deg,#fff0a0,#ffc21f 60%,#ff9d16);transform:translateY(-2px) scale(1.02)}
@@ -43,20 +43,15 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:n
 .mbtn.primary.arcade{background:linear-gradient(180deg,#ffa07a,#ff5d47 55%,#d92b1c);color:#fff7ea;border-color:#ffd9c9;box-shadow:0 7px 0 #7a1408,0 18px 36px rgba(0,0,0,.55);animation:none;text-shadow:0 2px 0 rgba(90,16,4,.55)}
 .mbtn.primary.arcade:hover,.mbtn.primary.arcade:focus-visible{background:linear-gradient(180deg,#ffb894,#ff7057 55%,#e83a24)}
 .mbtn.primary.arcade:active{box-shadow:0 3px 0 #7a1408,0 10px 22px rgba(0,0,0,.5)}
-.mbtn.primary.training{background:linear-gradient(180deg,#5ee8dc,#19c2b8 55%,#0b8a80);color:#04211f;border-color:#c8fff9;box-shadow:0 7px 0 #065a52,0 18px 36px rgba(0,0,0,.55);animation:none}
+.mbtn.primary.training{background:linear-gradient(180deg,#5ee8dc,#19c2b8 55%,#0b8a80);color:#fff7ea;border-color:#c8fff9;box-shadow:0 7px 0 #065a52,0 18px 36px rgba(0,0,0,.55);animation:none;text-shadow:1px 0 0 rgba(4,51,47,.85),-1px 0 0 rgba(4,51,47,.85),0 1px 0 rgba(4,51,47,.85),0 -1px 0 rgba(4,51,47,.85),0 3px 0 rgba(4,51,47,.6)}
 .mbtn.primary.training:hover,.mbtn.primary.training:focus-visible{background:linear-gradient(180deg,#8ff2e8,#2fd4c8 55%,#0fa396)}
 .mbtn.primary.training:active{box-shadow:0 3px 0 #065a52,0 10px 22px rgba(0,0,0,.5)}
 .mbtn.primary.achieve{background:linear-gradient(180deg,#c9a6ff,#8b5cf6 55%,#6d28c9);color:#fff7ea;border-color:#e6d4ff;box-shadow:0 7px 0 #451a7a,0 18px 36px rgba(0,0,0,.55);animation:none;text-shadow:0 2px 0 rgba(50,16,90,.55)}
 .mbtn.primary.achieve:hover,.mbtn.primary.achieve:focus-visible{background:linear-gradient(180deg,#dabfff,#a075ff 55%,#7d3ad9)}
 .mbtn.primary.achieve:active{box-shadow:0 3px 0 #451a7a,0 10px 22px rgba(0,0,0,.5)}
-/* 四个模式按钮文字色锁定：安卓 WebView 会改写 button 深色字填充，显式写死填充色保证清晰 */
-.mode-row .mbtn.primary{forced-color-adjust:none;-webkit-text-fill-color:#3a1503}
-.mode-row .mbtn.primary .t{color:#3a1503;-webkit-text-fill-color:#3a1503;opacity:1}
-.mode-row .mbtn.primary .d{color:#3a1503;-webkit-text-fill-color:#3a1503}
-.mode-row .mbtn.primary.arcade,.mode-row .mbtn.primary.achieve{-webkit-text-fill-color:#fff7ea}
-.mode-row .mbtn.primary.arcade .t,.mode-row .mbtn.primary.arcade .d,.mode-row .mbtn.primary.achieve .t,.mode-row .mbtn.primary.achieve .d{color:#fff7ea;-webkit-text-fill-color:#fff7ea}
-.mode-row .mbtn.primary.training{-webkit-text-fill-color:#04211f}
-.mode-row .mbtn.primary.training .t,.mode-row .mbtn.primary.training .d{color:#04211f;-webkit-text-fill-color:#04211f}
+/* 四个模式按钮统一白字：QQ 浏览器深色适配会强行提亮深色字致发灰，白字加深色描边阴影在各浏览器都清晰 */
+.mode-row .mbtn.primary{forced-color-adjust:none;-webkit-text-fill-color:#fff7ea}
+.mode-row .mbtn.primary .t,.mode-row .mbtn.primary .d{color:#fff7ea;-webkit-text-fill-color:#fff7ea;opacity:1}
 /* 成就解锁提示：左上角弹出，几秒后消失，不挡战斗 */
 #achToast{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:calc(14px + env(safe-area-inset-left,0px));z-index:12;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,rgba(86,34,16,.96),rgba(38,13,7,.97));border:2px solid rgba(255,210,31,.75);border-radius:16px;padding:10px 18px 10px 12px;box-shadow:0 16px 36px rgba(0,0,0,.6);transform:translateX(-130%);opacity:0;transition:transform .38s cubic-bezier(.2,1.4,.4,1),opacity .3s;pointer-events:none;max-width:min(340px,86vw)}
 #achToast.show{transform:translateX(0);opacity:1}
