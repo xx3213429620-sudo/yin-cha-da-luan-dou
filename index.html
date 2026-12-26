@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <title>饮茶大乱斗</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a0b08;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#fff7ea;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -127,6 +127,42 @@ body.fs #fsBtn .ico-exit{display:block}
 .news-ver li{font-size:14.5px;line-height:1.75;color:#fff1d8;padding-left:1.15em;text-indent:-1.15em;margin:2px 0}
 .news-foot{padding:12px 22px 16px;text-align:center}
 .news-foot .big-btn{padding:11px 44px;font-size:17px}
+/* ---------- 新手引导：首次打开主页弹出三步图文，设置里可重看 ---------- */
+#guide{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) 12px calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(16,5,3,.52)}
+#guide.on{display:flex}
+.guide-panel{width:min(620px,96vw);max-height:100%;overflow-y:auto;touch-action:pan-y;background:linear-gradient(180deg,rgba(86,34,16,.97),rgba(38,13,7,.98) 45%,rgba(24,8,4,.98));border:2px solid rgba(255,200,80,.65);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,230,170,.5),inset 0 -14px 28px rgba(0,0,0,.45);padding:16px 22px 18px;text-align:center;scrollbar-width:none}
+.guide-panel::-webkit-scrollbar{display:none}
+.guide-step-lab{font-size:12px;font-weight:900;letter-spacing:.34em;color:#ffcf9e}
+.guide-title{margin:4px 0 10px;font-family:"ZCOOL KuaiLe",sans-serif;font-size:clamp(27px,4.6vw,38px);color:#ffd21f;letter-spacing:.08em;line-height:1.15}
+#guideCanvas{display:block;width:min(520px,100%);height:auto;margin:0 auto;border-radius:14px;border:2px solid rgba(255,210,31,.45);box-shadow:0 12px 28px rgba(0,0,0,.5)}
+.guide-text{margin:12px auto 0;max-width:520px;font-size:16px;font-weight:700;line-height:1.65;color:#fff1d8}
+.guide-keys{margin:10px auto 0;max-width:540px;font-size:13px;line-height:2;color:#ffe2b8;display:none}
+.guide-keys.on{display:block}
+.guide-dots{display:flex;gap:9px;justify-content:center;margin:14px 0 2px}
+.guide-dots span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22);border:1px solid rgba(255,210,31,.4)}
+.guide-dots span.on{background:#ffd21f;box-shadow:0 0 0 3px rgba(255,210,31,.25)}
+.guide-btns{display:flex;gap:12px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.guide-btns .big-btn{padding:11px 40px;font-size:17px}
+.guide-btns .ghost-btn{padding:11px 28px;font-size:15px}
+@media (orientation:landscape) and (max-height:540px){
+ #guide{padding-top:calc(54px + env(safe-area-inset-top,0px));padding-bottom:calc(52px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .guide-panel{padding:10px 18px 12px;width:min(780px,96vw);display:grid;
+  grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:center;
+  grid-template-areas:"lab lab" "title title" "canvas text" "canvas keys" "canvas dots" "canvas btns"}
+ .guide-step-lab{grid-area:lab}
+ .guide-title{grid-area:title;font-size:25px;margin:2px 0 7px}
+ #guideCanvas{grid-area:canvas;width:min(300px,44vw)}
+ .guide-text{grid-area:text}
+ .guide-keys{grid-area:keys}
+ .guide-dots{grid-area:dots}
+ .guide-btns{grid-area:btns}
+ .guide-text{font-size:14.5px;margin-top:8px;line-height:1.5}
+ .guide-keys{margin-top:5px;line-height:1.85;font-size:12.5px}
+ .guide-dots{margin:9px 0 0}
+ .guide-btns{margin-top:9px}
+ .guide-btns .big-btn{padding:8px 34px;font-size:16px}
+ .guide-btns .ghost-btn{padding:8px 24px;font-size:14px}
+}
 /* ---------- 通用面板 ---------- */
 .panel-screen{align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at 50% 35%,rgba(90,25,10,.55),rgba(16,5,3,.88) 75%)}
 .panel{width:min(920px,96vw);max-height:calc(100dvh - 24px);overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:linear-gradient(180deg,rgba(86,34,16,.97),rgba(38,13,7,.98) 45%,rgba(24,8,4,.98));border:2px solid rgba(255,200,80,.65);border-radius:22px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,230,170,.5),inset 0 -14px 28px rgba(0,0,0,.45);scrollbar-width:none}
@@ -372,7 +408,7 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
     </div>
     <div class="sub-row">
       <button class="mbtn" id="btnHow"><span class="t">玩法说明</span><span class="d">操作与规则</span></button>
-      <button class="mbtn" id="btnNews"><span class="t">更新公告</span><span class="d">1.0–1.6 合集</span></button>
+      <button class="mbtn" id="btnNews"><span class="t">更新公告</span><span class="d">1.0–1.7 合集</span></button>
     </div>
     <button class="mbtn" id="btnSettings"><span class="t">设置</span><span class="d">音量 · 震屏 · 绝技特写 · 战绩</span></button>
   </nav>
@@ -506,6 +542,10 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
       <div class="set-lab"><b>绝技特写</b><span>绝技释放时的立绘特写演出</span></div>
       <button class="set-toggle on" id="setCutin" aria-pressed="true">开</button>
     </div>
+    <div class="set-row">
+      <div class="set-lab"><b>新手引导</b><span>三步图文：选角选场、操作、击飞规则</span></div>
+      <button class="set-toggle" id="btnGuideAgain">重看</button>
+    </div>
     <div class="stats-head"><h3>我的战绩</h3><span>保存在本机</span></div>
     <div class="stats-grid">
       <div class="stats-tile"><b id="statWins">0</b><span>胜场</span></div>
@@ -533,7 +573,7 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
   <div class="news-panel">
     <div class="news-head">
       <h2 id="newsTitle">更新公告</h2>
-      <div class="hint">1.0–1.6 版本记录 · 上下滑动查看</div>
+      <div class="hint">1.0–1.7 版本记录 · 上下滑动查看</div>
       <button id="newsCloseX" aria-label="关闭更新公告">✕</button>
     </div>
     <div class="news-body" id="newsBody">
@@ -603,8 +643,35 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
           <li>• 新增战绩保存：胜负场、最高连击、通关次数、常用角色</li>
         </ul>
       </div>
+      <div class="news-ver">
+        <h3>《饮茶大乱斗》1.7 更新</h3>
+        <ul>
+          <li>• 新增新手引导：首次打开三步图文教学</li>
+          <li>• 音效细化：八个角色新增技能专属音效</li>
+          <li>• 绝技演出升级：优化绝技显示效果，增加命中慢动作和绝技招式名</li>
+        </ul>
+      </div>
     </div>
     <div class="news-foot"><button class="big-btn" id="newsClose">关闭</button></div>
+  </div>
+</section>
+
+<!-- 新手引导：三步图文，首次打开主页弹出，看过不再弹 -->
+<section id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="guide-panel">
+    <div class="guide-step-lab" id="guideStepLab">新手引导 · 1 / 3</div>
+    <h2 class="guide-title" id="guideTitle">选点心，选场地</h2>
+    <canvas id="guideCanvas" width="640" height="360" role="img" aria-label="新手引导插图"></canvas>
+    <p class="guide-text" id="guideText"></p>
+    <div class="guide-keys" id="guideKeys">
+      <div>键盘：<kbd>A</kbd><kbd>D</kbd> 移动 · <kbd>W</kbd> 跳跃（可二段跳）· <kbd>S</kbd> 速降 · <kbd>F</kbd> 攻击 · <kbd>G</kbd> 小技能 · <kbd>H</kbd> 绝技 · <kbd>Shift</kbd> 格挡</div>
+      <div>手机：左下方向键移动，右下大圆键攻击，跳跃 / 小技能 / 格挡绕攻击键排布，绝技满格金光亮起</div>
+    </div>
+    <div class="guide-dots" id="guideDots"><span class="on"></span><span></span><span></span></div>
+    <div class="guide-btns">
+      <button class="ghost-btn" id="guideSkip">跳过</button>
+      <button class="big-btn" id="guideNext">下一步</button>
+    </div>
   </div>
 </section>
 
@@ -828,14 +895,15 @@ function syncMuteIcon(){
  b.setAttribute("aria-label",muted?"取消静音":"静音");
 }
 function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();if(AC)ensureBgm();return AC;}
-function tone(f,dur,type,vol,slide){
+function tone(f,dur,type,vol,slide,delay){
  if(muted)return;var ac=audio();if(!ac)return;
+ var t0=ac.currentTime+(delay||0);
  var o=ac.createOscillator(),g=ac.createGain();
- o.type=type||"square";o.frequency.setValueAtTime(f,ac.currentTime);
- if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),ac.currentTime+dur);
- g.gain.setValueAtTime(vol||.12,ac.currentTime);
- g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);
- o.connect(g);g.connect(ensureMaster(ac));o.start();o.stop(ac.currentTime+dur);
+ o.type=type||"square";o.frequency.setValueAtTime(f,t0);
+ if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t0+dur);
+ g.gain.setValueAtTime(vol||.12,t0);
+ g.gain.exponentialRampToValueAtTime(.001,t0+dur);
+ o.connect(g);g.connect(ensureMaster(ac));o.start(t0);o.stop(t0+dur+.02);
 }
 function sfx(n){
  if(n==="ui")tone(660,.07,"square",.06,220);
@@ -871,16 +939,71 @@ function sfx(n){
  else if(n==="signfall")tone(950,.42,"sawtooth",.05,-680);
  else if(n==="thud"){noiseBurst(.3,.42,520);tone(82,.32,"sine",.36,-34);}
 }
-function noiseBurst(dur,vol,freq){
+function noiseBurst(dur,vol,freq,delay,type){
  if(muted)return;var ac=audio();if(!ac)return;
+ var t0=ac.currentTime+(delay||0);
  var len=Math.floor(ac.sampleRate*dur);
  var buf=ac.createBuffer(1,len,ac.sampleRate),data=buf.getChannelData(0);
  for(var i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);
  var src=ac.createBufferSource();src.buffer=buf;
- var f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=freq||1200;
- var g=ac.createGain();g.gain.setValueAtTime(vol,ac.currentTime);
- g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);
- src.connect(f);f.connect(g);g.connect(ensureMaster(ac));src.start();
+ var f=ac.createBiquadFilter();f.type=type||"lowpass";f.frequency.value=freq||1200;
+ if(type==="bandpass")f.Q.value=1.1;
+ var g=ac.createGain();g.gain.setValueAtTime(vol,t0);
+ g.gain.exponentialRampToValueAtTime(.001,t0+dur);
+ src.connect(f);f.connect(g);g.connect(ensureMaster(ac));src.start(t0);
+}
+/* 八个角色技能专属合成音：小技能一声辨招，绝技同签名放大加低频轰鸣。
+   全部代码合成（振荡器 + 滤波噪声），不加音频文件。 */
+function charSfx(id,big){
+ if(muted)return;
+ var v=big?1.35:1; /* 绝技版音量与时长放大 */
+ if(big){tone(64,.5,"sine",.34,-26);noiseBurst(.42,.16,420,0);}
+ if(id==="siumai"){ /* 蟹籽沙沙：细密颗粒 + 旋转呼啸 */
+  noiseBurst(big?.62:.4,.13*v,5200,0,"highpass");
+  for(var i=0;i<(big?9:6);i++)
+   noiseBurst(.05,.09*v,6800,i*(big?.062:.058), "bandpass");
+  tone(990,.3*v,"triangle",.07*v,660);tone(1480,.26*v,"sine",.05*v,-520,.07);
+ }else if(id==="hargow"){ /* 水晶脆响：玻璃铃音 + 冲刺破空 */
+  noiseBurst(big?.4:.24,.07*v,7600,0,"highpass");
+  tone(2093,big?.55:.34,"sine",.13*v);tone(3136,big?.42:.26,"sine",.07*v,0,.02);
+  tone(4186,.2,"sine",.04*v,0,.05);
+  if(big)tone(1568,.6,"sine",.1,420,.1);
+ }else if(id==="chasiu"){ /* 叉烧重炮：低沉闷响 + 升空蓄势 */
+  tone(big?150:190,big?.55:.34,"sine",.3*v,-105);
+  noiseBurst(big?.5:.3,.2*v,520,0);
+  tone(220,big?.5:.3,"sawtooth",.06*v,520,.03);
+  if(big)tone(98,.7,"square",.16,-40,.06);
+ }else if(id==="eggtart"){ /* 焦糖咕嘟：黏稠冒泡 + 滋滋烫响 */
+  noiseBurst(big?.7:.45,.1*v,2400,0,"bandpass");
+  var blips=big?8:5;
+  for(var b=0;b<blips;b++)
+   tone(340+Math.random()*260,.11,"sine",.11*v,300,b*.075);
+  if(big)tone(180,.55,"sine",.18,240,.05);
+ }else if(id==="xiaolong"){ /* 汤汁哗啦：水花泼洒 + 汤泡咕噜 */
+  noiseBurst(big?.65:.4,.2*v,950,0);
+  noiseBurst(big?.5:.3,.13*v,2400,.05,"bandpass");
+  tone(620,.3*v,"sine",.11*v,420);tone(880,.34*v,"sine",.09*v,-460,.12);
+  if(big)noiseBurst(.8,.22,650,.08);
+ }else if(id==="fungzaau"){ /* 豉汁连爪：三道爪风撕裂 */
+  var slashes=big?5:3;
+  for(var s=0;s<slashes;s++){
+   tone(1750-s*160,.13,"sawtooth",.075*v,-1050,s*.085);
+   noiseBurst(.09,.08*v,4600,s*.085,"bandpass");
+  }
+  if(big)tone(392,.5,"sawtooth",.09,780,.05);
+ }else if(id==="niuhe"){ /* 镬气滋滋：热油爆炒 + 火焰呼啸 */
+  noiseBurst(big?.85:.52,.17*v,5800,0,"highpass");
+  for(var c=0;c<(big?12:8);c++)
+   noiseBurst(.035,.1*v,7200,Math.random()*(big?.6:.38),"bandpass");
+  noiseBurst(big?.6:.38,.15*v,760,.02);
+  tone(146,.4*v,"sawtooth",.07*v,300);
+ }else if(id==="liusha"){ /* 流心咕嘟：奶黄泡泡上涌 */
+  var bubbles=big?9:6;
+  for(var u=0;u<bubbles;u++)
+   tone(300+u*62,.14,"sine",.12*v,340,u*.07);
+  noiseBurst(big?.55:.34,.06*v,1500,0,"bandpass");
+  if(big)tone(1046,.55,"triangle",.1,520,.16);
+ }
 }
 /* ---- 背景音乐：代码合成茶楼小调（五声音阶 + 古筝拨弦感，无外部音频） ----
    主页/选角慢速悠闲，战斗加快并加鼓点；音量压低不抢打击音，喇叭钮静音。
@@ -2515,6 +2638,7 @@ function makeFighter(charIdx,player,x,facing){
   block:false,hitstun:0,invuln:0,hitDone:false,runPhase:0,squash:0,flash:0,
   combo:0,comboT:0,comboPop:0,comboBreakT:0,pctPop:0,ko:0,dmgDealt:0,steamer:false,dead:false,respawnT:0,
   chiliT:0,freezeNext:false,frozenT:0,chopsticks:0,energy:0,ult2:null,cagedT:0,poolT:0,ultWait:0,
+  ultFxUntil:0,ultFxDone:true,ultKillUntil:0,
   aiT:0,aiMove:0,aiJump:false,aiAtk:false,aiSpec:false,aiBlock:false,aiUlt:false};
 }
 function startBattle(){
@@ -2525,7 +2649,7 @@ function startBattle(){
     banner:null,bannerT:0,winner:-1,slowmo:0,slowScale:.35,slowmoCd:0,slowmoFx:0,
     finalBlow:null,lastHitAtt:null,lastHitDef:null,lastHitT:-99,realT:0,
     hazard:null,hazardT:8+Math.random()*4,recordBroken:false,
-    cutin:null,cutinQueue:[]};
+    cutin:null,cutinQueue:[],ultFx:null,ultFreeze:0};
  inputBuf.keys={};inputBuf.touch={};
  G.fighters[0].y=PLATFORMS[state.stage][0].y;G.fighters[1].y=PLATFORMS[state.stage][0].y;
  showScreen("battle");
@@ -2694,6 +2818,19 @@ function applyHit(att,def,dmg,kb,angleUp){
   floatText(def.x,def.y-164,"大击飞！","#ff9d16",30);
   sfx("slowmo");
  }
+ /* 绝技命中演出：窗口内第一次未被格挡命中 → 慢动作 + 招式名大字 + 主题色光柱；
+    之后 3.5 秒内把对手击飞出界算绝技击杀，触发全屏定格 */
+ if(!blocked&&att.ultFxUntil>G.realT&&G.phase==="fight"){
+  att.ultKillUntil=G.realT+3.5;
+  if(!att.ultFxDone){
+   att.ultFxDone=true;
+   G.ultFx={t:0,dur:.95,att:att,x:def.x,y:def.y-56,
+    dir:def.x>=att.x?1:-1,kill:false};
+   G.slowmo=Math.max(G.slowmo,.38);G.slowScale=.22;
+   G.slowmoFx=Math.max(G.slowmoFx,.38);
+   tone(58,.45,"sine",.36,-20);sfx("slowmo");
+  }
+ }
  return true;
 }
 /* 按指定方向击飞（冲击波/喷泉/旋风等不依赖攻击者朝向） */
@@ -2703,6 +2840,7 @@ function hitFrom(att,def,dmg,kb,angleUp,dir){
 }
 function doAttack(f,foe){
  if(f.atkCD>0||f.hitstun>0||f.frozenT>0||f.block||f.ultKind||f.ult2||f.cagedT>0)return;
+ f.ultFxUntil=0; /* 普攻命中不冒充绝技命中演出 */
  if(f.steamer){
   f.steamer=false;f.atkCD=.5;f.atkT=.28;f.hitDone=true;
   G.projectiles.push({x:f.x+f.facing*44,y:f.y-72,vx:f.facing*11.5,vy:-2.4,owner:f,type:"steamer",dmg:11,kb:12.5,r:26,life:2.2,grav:.34,rot:0});
@@ -2730,7 +2868,7 @@ function finishCutin(){
   executeUlt(cu.f,cu.foe);
   burst(cu.f.x,cu.f.y-56,cu.f.ch.theme,26,6.5);
   burst(cu.f.x+cu.f.facing*40,cu.f.y-64,"#ffe45c",14,5);
-  G.shake=Math.max(G.shake,9);sfx("release");
+  G.shake=Math.max(G.shake,9);
  }
  if(G.cutinQueue.length&&G.phase==="fight"){
   G.cutin=G.cutinQueue.shift();G.cutin.t=0;sfx("cutin");
@@ -2778,14 +2916,14 @@ function executeSpecial(f,foe,type){
  }else if(type==="dash"){ /* 虾饺：向前冲 */
   f.dashT=.24;f.hitDone=false;f.atkT=.3;
   f.vx=f.facing*(13+f.ch.speed*.5);if(!f.onGround)f.vy=Math.min(f.vy,-1);
-  burst(f.x,f.y-40,f.ch.theme,14,3.6);sfx("swing");
+  burst(f.x,f.y-40,f.ch.theme,14,3.6);charSfx(f.ch.id,false);
  }else if(type==="spin"){ /* 烧卖：原地转 */
-  f.spinT=.42;f.spinPhase=0;f.hitDone=false;sfx("swing");
+  f.spinT=.42;f.spinPhase=0;f.hitDone=false;charSfx(f.ch.id,false);
   burst(f.x,f.y-56,f.ch.theme,24,5.8);
  }else if(type==="slam"){ /* 叉烧包：跳起下砸 */
   startUlt(f,"slam",1.7);f.ultPhase="rise";f.atkT=.3;
   f.vy=-16.8;f.vx=f.facing*6.4;f.onGround=false;f.squash=-.6;
-  burst(f.x,f.y,"rgba(255,240,210,.9)",14,3.4);sfx("jump");sfx("swing");
+  burst(f.x,f.y,"rgba(255,240,210,.9)",14,3.4);charSfx(f.ch.id,false);
  }else if(type==="caramel"){ /* 蛋挞：焦糖地面蔓延 */
   startUlt(f,"caramel",.38);f.atkT=.34;
   var cx=f.x+f.facing*30,cg=groundBelow(cx,f.y);
@@ -2793,37 +2931,38 @@ function executeSpecial(f,foe,type){
   G.zones.push({type:"caramel",x:cx,y:cg.y,dir:f.facing,t:0,dur:3.1,tick:.28,
    len:24,maxLen:Math.max(110,Math.min(350,maxLen)),owner:f});
   if(f.onGround)f.vx=-f.facing*1.2;
-  burst(cx,cg.y-8,f.ch.theme,20,4.4);sfx("swing");
+  burst(cx,cg.y-8,f.ch.theme,20,4.4);charSfx(f.ch.id,false);
  }else if(type==="fountain"){ /* 小笼包：汤汁喷泉升空顶飞 */
   startUlt(f,"fountain",.52);f.atkT=.34;
   var fx=f.x+f.facing*82,fg=groundBelow(fx,f.y);
   G.zones.push({type:"fountain",x:fx,y:fg.y,t:0,dur:.85,tick:0,hitDone:false,owner:f});
   f.vy=Math.min(f.vy,-8.6);f.onGround=false;f.vx=f.facing*1.6;f.squash=-.5;
-  burst(fx,fg.y-10,f.ch.theme,22,5.2);sfx("swing");
+  burst(fx,fg.y-10,f.ch.theme,22,5.2);charSfx(f.ch.id,false);
  }else if(type==="combo"){ /* 凤爪：连段追打 */
   startUlt(f,"combo",1.0);f.ultTick=.1;f.atkT=.24;
   f.vx=f.facing*10.6;if(!f.onGround)f.vy=Math.min(f.vy,-2.2);
-  burst(f.x,f.y-52,f.ch.theme,16,4.4);sfx("swing");
+  burst(f.x,f.y-52,f.ch.theme,16,4.4);charSfx(f.ch.id,false);
  }else if(type==="tornado"){ /* 牛河粉：升空火焰旋风 */
   startUlt(f,"tornado",.68);f.spinT=.68;f.spinPhase=0;f.atkT=.3;
   var tx=f.x+f.facing*96,tg=groundBelow(tx,f.y);
   G.zones.push({type:"tornado",x:tx,y:tg.y,vx:f.facing*3.1,dir:f.facing,t:0,dur:1.55,
    tick:.12,hits:0,launched:false,owner:f});
   f.vy=Math.min(f.vy,-7.2);f.onGround=false;f.vx=0;f.squash=-.5;
-  burst(tx,tg.y-14,f.ch.theme,22,5.5);burst(tx,tg.y-14,"#ff8a3c",12,4.6);sfx("swing");
+  burst(tx,tg.y-14,f.ch.theme,22,5.5);burst(tx,tg.y-14,"#ff8a3c",12,4.6);charSfx(f.ch.id,false);
  }else if(type==="jet"){ /* 流沙包：空中向下喷射流心，借反冲升空 + 流心雨 */
   startUlt(f,"jet",.88);f.ultTick=0;f.atkT=.3;
   f.onGround=false;f.jumps=Math.max(f.jumps,1);
   f.vy=Math.min(f.vy,-10.5);f.vx=f.facing*2.2;f.squash=-.55;
   burst(f.x,f.y-6,f.ch.theme,22,4.8);
   burst(f.x,f.y-2,"rgba(255,240,205,.9)",10,3);
-  sfx("swing");tone(520,.34,"sine",.1,640);
+  charSfx(f.ch.id,false);
  }
  floatText(f.x,f.y-146,f.ch.specName,f.ch.theme,23);
 }
 function doSpecial(f,foe){
  /* 小技能：正常释放，不出特写立绘，不打断视线 */
  if(f.specCD>0||f.hitstun>0||f.frozenT>0||f.block||f.dead||f.ultKind||f.ult2||f.cagedT>0)return;
+ f.ultFxUntil=0; /* 小技能命中不冒充绝技命中演出 */
  f.specCD=specCooldown(f.ch.spec);
  executeSpecial(f,foe,f.ch.spec);
 }
@@ -2843,7 +2982,9 @@ function executeUlt(f,foe){
  f.atkT=.34;f.block=false;
  burst(f.x,f.y-56,f.ch.theme,26,6.5);
  burst(f.x+f.facing*40,f.y-64,"#ffe45c",14,5);
- G.shake=Math.max(G.shake,8);sfx("release");
+ G.shake=Math.max(G.shake,8);charSfx(f.ch.id,true);
+ /* 绝技命中演出窗口：窗口内第一次未被格挡的命中触发慢动作+大字+光柱 */
+ f.ultFxUntil=G.realT+2.1;f.ultFxDone=false;f.ultKillUntil=0;
  if(!settings.cutin)floatText(f.x,f.y-156,"绝技 · "+f.ch.ult,"#ffe45c",29);
  var main=PLATFORMS[state.stage][0];
  var gy=groundBelow(f.x,f.y).y;
@@ -2852,46 +2993,39 @@ function executeUlt(f,foe){
   var cx=Math.max(100,Math.min(W-100,foe.x));
   G.zones.push({type:"crabrain",x:cx,y:groundBelow(cx,foe.y).y,t:0,dur:1.65,
    spawnT:.3,hits:0,maxHits:7,owner:f});
-  tone(880,.5,"sine",.1,900);
  }else if(f.ch.id==="hargow"){ /* 水晶牢笼：困住对手再爆 */
   f.ult2={kind:"cage",t:0,dur:.7};
   var canTrap=!foe.dead&&foe.invuln<=0&&!foe.ult2;
   var trapDur=canTrap?(foe.block&&foe.onGround?.5:.95):.55;
   if(canTrap){foe.cagedT=trapDur;foe.vx=0;foe.vy=0;foe.block=false;}
   G.zones.push({type:"cage",x:foe.x,y:foe.y,t:0,dur:trapDur,trapped:canTrap,owner:f});
-  sfx("cage");
  }else if(f.ch.id==="chasiu"){ /* 叉烧陨石：变大升空砸向对手 */
   var tx=Math.max(main.x+46,Math.min(main.x+main.w-46,foe.x));
   f.ult2={kind:"meteor",phase:"rise",t:0,dur:99,targetX:tx,
    targetY:groundBelow(foe.x,foe.y).y,scale:1.06};
-  f.onGround=false;f.vy=-15.5;sfx("jump");tone(220,.5,"sawtooth",.08,660);
+  f.onGround=false;f.vy=-15.5;
  }else if(f.ch.id==="eggtart"){ /* 焦糖火山：对手脚下喷发熔流柱 */
   f.ult2={kind:"volcano",t:0,dur:.8};
   f.squash=.8;
   var vx2=Math.max(80,Math.min(W-80,foe.x));
   G.zones.push({type:"volcano",x:vx2,y:groundBelow(vx2,foe.y).y,t:0,dur:1.5,
    tick:0,hits:0,erupted:false,owner:f});
-  sfx("bighit");
  }else if(f.ch.id==="xiaolong"){ /* 汤汁海啸：横向汤浪推人 */
   f.ult2={kind:"tsunami",t:0,dur:.9};
   G.zones.push({type:"tsunami",x:f.x+f.facing*76,y:gy,dir:f.facing,
    vx:f.facing*7.6,t:0,dur:1.7,hitDone:false,owner:f});
-  sfx("wave");
  }else if(f.ch.id==="fungzaau"){ /* 豉汁龙卷：爪影龙卷卷人上天 */
   f.ult2={kind:"claw",t:0,dur:.8};
   G.zones.push({type:"clawtornado",x:f.x+f.facing*98,y:gy,dir:f.facing,
    vx:f.facing*2.4,t:0,dur:1.7,tick:.15,hits:0,launched:false,owner:f});
-  sfx("swing");tone(340,.6,"sawtooth",.07,720);
  }else if(f.ch.id==="niuhe"){ /* 镬气冲天：火焰柱 + 河粉雨 */
   f.ult2={kind:"wok",t:0,dur:1.05};
   G.zones.push({type:"wokflame",x:f.x,y:gy,t:0,dur:1.2,tick:.1,hits:0,
    spawnT:0,pulsed:false,rainCap:{hits:0,maxHits:3},owner:f});
-  sfx("erupt");
  }else if(f.ch.id==="liusha"){ /* 流心瀑布：升空倾泻奶黄瀑布 */
   f.ult2={kind:"waterfall",phase:"rise",t:0,dur:1.55,tick:0,hits:0,maxHits:6,
    dir:f.facing,poolMade:false};
   f.onGround=false;f.vy=-13.5;f.squash=-.55;
-  tone(520,.5,"sine",.1,760);
  }
 }
 function explodeMeteor(f,foe){
@@ -3021,7 +3155,8 @@ function updateUlt(f,foe,dt){
   f.vx+=(targetVx-f.vx)*Math.min(1,dt*14);
   f.ultTick-=dt;
   if(f.ultTick<=0){
-   f.ultTick=.18;f.atkT=.24;sfx("swing");
+   f.ultTick=.18;f.atkT=.24;
+   tone(1650,.12,"sawtooth",.06,-980);noiseBurst(.08,.06,4600,0,"bandpass");
    for(var i=0;i<5;i++)
     G.particles.push({x:f.x+f.facing*(46+Math.random()*26),y:f.y-86+Math.random()*62,
      vx:f.facing*(3+Math.random()*3),vy:(Math.random()-.5)*3,life:.26,t:0,
@@ -3450,7 +3585,15 @@ function updateFighter(f,foe,inp,dt){
    G.finalBlow={t:0,dur:2.1,att:foe,def:f,released:false,
     dir:f.vx!==0?(f.vx>0?1:-1):(f.x>=640?1:-1),combo:foe.combo};
    G.shake=5;sfx("slowmo");
+  }else if(foe.ultKillUntil>G.realT){
+   /* 绝技击杀：全屏定格 0.45 秒，招式名大字再砸一次（决胜击飞已有最后一击特写，不叠加） */
+   G.ultFreeze=.45;
+   G.ultFx={t:0,dur:1.05,att:foe,
+    x:Math.max(70,Math.min(W-70,f.x)),y:Math.max(90,Math.min(H-90,f.y-56)),
+    dir:f.vx!==0?(f.vx>0?1:-1):(f.x>=640?1:-1),kill:true};
+   G.shake=6;tone(52,.6,"sine",.4,-18);sfx("slowmo");
   }else banner(f.ch.name+" 被击飞！","#ff7a5c");
+  foe.ultKillUntil=0;
   foe.combo=0;foe.comboT=0;f.combo=0;f.comboT=0;
   if(f.stocks<=0){endBattle(foe.player-1);}
   else{f.dead=true;f.respawnT=1.15;f.vx=0;f.vy=0;}
@@ -5049,6 +5192,77 @@ function drawSlowmoFx(c){
  }
  c.restore();
 }
+/* 绝技命中光柱：命中点冲起主题色光柱，半透明不挡战斗 */
+function drawUltPillar(c){
+ var fx=G.ultFx;if(!fx)return;
+ var t=fx.t,ch=fx.att.ch;
+ var a=clamp01(t/.08)*(1-clamp01((t-.45)/.4));
+ if(a<=0)return;
+ var r=parseInt(ch.theme.slice(1,3),16),g=parseInt(ch.theme.slice(3,5),16),
+     b=parseInt(ch.theme.slice(5,7),16);
+ var wdt=46+50*easeOutCubic(clamp01(t/.3));
+ c.save();c.globalCompositeOperation="lighter";
+ var pg=c.createLinearGradient(0,H,0,0);
+ pg.addColorStop(0,"rgba("+r+","+g+","+b+","+(.5*a)+")");
+ pg.addColorStop(.55,"rgba("+r+","+g+","+b+","+(.26*a)+")");
+ pg.addColorStop(1,"rgba("+r+","+g+","+b+",0)");
+ c.fillStyle=pg;
+ c.beginPath();
+ c.moveTo(fx.x-wdt,H);c.lineTo(fx.x-wdt*.42,0);
+ c.lineTo(fx.x+wdt*.42,0);c.lineTo(fx.x+wdt,H);c.closePath();c.fill();
+ var cg=c.createLinearGradient(0,H,0,0);
+ cg.addColorStop(0,"rgba(255,255,255,"+(.55*a)+")");
+ cg.addColorStop(1,"rgba(255,255,255,0)");
+ c.fillStyle=cg;c.fillRect(fx.x-7,0,14,H);
+ /* 柱底冲击环 */
+ c.globalAlpha=a*.8;c.strokeStyle=ch.theme;c.lineWidth=4;
+ ell(c,fx.x,Math.min(H-24,fx.y+64),30+t*190,(30+t*190)*.26);c.stroke();
+ c.restore();
+}
+/* 绝技命中大字：马善政书法体斜切入，占屏宽三分之一，末尾 0.5 秒淡出 */
+function drawUltNameFx(c){
+ var fx=G.ultFx;if(!fx)return;
+ var t=fx.t,ch=fx.att.ch;
+ var inK=easeOutCubic(clamp01(t/.16));
+ var alpha=inK*(1-clamp01((t-(fx.dur-.5))/.5));
+ if(alpha<=0)return;
+ c.save();
+ c.globalAlpha=alpha;
+ var cx=640+(1-inK)*fx.dir*280,cy=fx.kill?292:226;
+ c.translate(cx,cy);c.rotate(-.06);
+ var pop=(.72+.28*easeOutBack(clamp01(t/.24)))*(fx.kill?1.1:1);
+ c.scale(pop,pop);
+ c.transform(1,0,-.16,1,0,0); /* 斜切感 */
+ c.textAlign="center";c.textBaseline="middle";
+ c.font="100px 'Ma Shan Zheng','ZCOOL KuaiLe',sans-serif";
+ var w100=c.measureText(ch.ult).width||400;
+ var size=Math.min(152,100*(W/3)/w100);
+ /* 半透明斜切底带：衬字不遮挡 */
+ var rw=W/3+96,rh=size*1.3;
+ c.fillStyle="rgba(16,5,3,.4)";
+ c.beginPath();
+ c.moveTo(-rw/2+26,-rh/2);c.lineTo(rw/2,-rh/2);
+ c.lineTo(rw/2-26,rh/2);c.lineTo(-rw/2,rh/2);c.closePath();c.fill();
+ c.fillStyle=ch.theme;
+ c.fillRect(-rw/2+26,-rh/2,rw-26,4);
+ c.fillRect(-rw/2,rh/2-4,rw-26,4);
+ c.font=size+"px 'Ma Shan Zheng','ZCOOL KuaiLe',sans-serif";
+ c.lineJoin="round";
+ c.lineWidth=size*.17;c.strokeStyle="rgba(40,12,3,.92)";
+ c.strokeText(ch.ult,0,size*.04);
+ c.lineWidth=size*.1;c.strokeStyle=ch.theme;
+ c.strokeText(ch.ult,0,size*.04);
+ var tg=c.createLinearGradient(0,-size*.55,0,size*.55);
+ tg.addColorStop(0,"#ffffff");tg.addColorStop(.55,"#fff3d0");tg.addColorStop(1,"#ffd9a0");
+ c.fillStyle=tg;c.fillText(ch.ult,0,size*.04);
+ if(fx.kill){
+  c.font="900 27px 'Noto Sans SC',sans-serif";
+  c.lineWidth=6;c.strokeStyle="rgba(40,12,3,.92)";
+  c.strokeText("绝 技 击 杀",0,-rh/2-30);
+  c.fillStyle="#ffe45c";c.fillText("绝 技 击 杀",0,-rh/2-30);
+ }
+ c.restore();
+}
 function drawFinalBlow(c){
  var fb=G.finalBlow;if(!fb)return;
  var t=fb.t,dir=fb.dir,cx=640,cy=348;
@@ -5131,7 +5345,7 @@ function drawFinalBlow(c){
 function renderBattle(t){
  var c=ctx;
  c.save();
- var frozen=G.finalBlow&&G.finalBlow.t<.5;
+ var frozen=(G.finalBlow&&G.finalBlow.t<.5)||G.ultFreeze>0;
  if(settings.shake&&G.shake>0&&!frozen){c.translate((Math.random()-.5)*G.shake,(Math.random()-.5)*G.shake);}
  var midX=(G.fighters[0].x+G.fighters[1].x)/2;
  var par=Math.max(-1,Math.min(1,(midX-640)/640));
@@ -5286,9 +5500,11 @@ function renderBattle(t){
  });
  c.restore();
  drawSlowmoFx(c);
+ drawUltPillar(c);
  drawHUD(c);
  drawCombo(c);
  drawCutin(c);
+ drawUltNameFx(c);
  drawFinalBlow(c);
  /* 横幅 */
  if(G.bannerT>0&&G.banner){
@@ -5331,6 +5547,9 @@ function updateBattle(dt){
   }
   if(G.finalBlow.t>=G.finalBlow.dur)G.finalBlow=null;
  }
+ /* 绝技命中大字走真实时间（慢动作不拖长演出）；绝技击杀定格期间世界完全静止 */
+ if(G.ultFx){G.ultFx.t+=realDt;if(G.ultFx.t>=G.ultFx.dur)G.ultFx=null;}
+ if(G.ultFreeze>0){G.ultFreeze-=realDt;return;}
  /* 绝技特写：演出用真实时间推进，战斗世界进入慢动作 */
  if(G.cutin){
   G.cutin.t+=dt;
@@ -5708,6 +5927,124 @@ document.getElementById("newsClose").addEventListener("click",closeNews);
 document.getElementById("newsCloseX").addEventListener("click",closeNews);
 document.getElementById("news").addEventListener("click",function(e){if(e.target===this)closeNews();});
 addEventListener("keydown",function(e){if(newsOpen&&e.key==="Escape")closeNews();});
+/* 新手引导：首次打开主页弹出三步图文，看过（完成或跳过）不再弹，设置里可重看 */
+var GUIDE_STEPS=[
+ {title:"选点心，选场地",
+  text:"先选你的点心，再选擂台——快速对战或八关闯关，选好就能开打。"},
+ {title:"移动、跳跃、攻击、技能",
+  text:"移动走位、二段跳回场；攻击和小技能命中攒能量，满格释放绝技。"},
+ {title:"把对手击飞出界",
+  text:"每人 3 条命：把对手打出画面外扣一命，百分比越高，被击飞得越远。"}
+];
+var guideStep=0,guideOpen=false,guideSeen=false;
+try{guideSeen=localStorage.getItem("yincha-guide-v1")==="1";}catch(e){}
+function drawGuideArt(step){
+ var c=document.getElementById("guideCanvas").getContext("2d");
+ c.clearRect(0,0,640,360);c.save();c.scale(.5,.5);
+ function shadow(x,y,r){
+  var g=c.createRadialGradient(x,y,3,x,y,r);
+  g.addColorStop(0,"rgba(0,0,0,.45)");g.addColorStop(1,"rgba(0,0,0,0)");
+  c.fillStyle=g;c.save();c.translate(x,y);c.scale(1,.2);ell(c,0,0,r,r);c.fill();c.restore();
+ }
+ if(step===0){
+  drawStageBG(c,0,1200);drawPlatforms(c,0,1200);
+  var xs=[320,540,760,980],idx=[0,1,3,7];
+  c.strokeStyle="#ffd21f";c.lineWidth=7;
+  ell(c,xs[0],556,92,20);c.stroke();
+  c.fillStyle="#ffd21f";c.beginPath();
+  c.moveTo(xs[0]-16,318);c.lineTo(xs[0]+16,318);c.lineTo(xs[0],342);c.closePath();c.fill();
+  c.font="900 30px 'Noto Sans SC',sans-serif";c.textAlign="center";
+  c.fillText("1P",xs[0],306);
+  xs.forEach(function(x,i){
+   shadow(x,556,74);
+   drawChar(c,CHARS[idx[i]],x,552,1.28,i===3?-1:1,{mood:i===0?"win":"normal"});
+  });
+ }else if(step===1){
+  drawStageBG(c,1,1200);drawPlatforms(c,1,1200);
+  shadow(455,572,80);shadow(815,572,80);
+  drawChar(c,CHARS[0],455,568,1.34,1,{atk:.85,mood:"normal"});
+  drawChar(c,CHARS[1],815,568,1.3,-1,{mood:"hurt",tilt:.34,squash:.3});
+  /* 命中星芒 */
+  c.save();c.translate(648,468);c.rotate(.4);
+  c.beginPath();
+  for(var s=0;s<16;s++){
+   var sa=s/16*Math.PI*2,sr=s%2===0?62:26;
+   var sx=Math.cos(sa)*sr,sy=Math.sin(sa)*sr*.86;
+   if(s===0)c.moveTo(sx,sy);else c.lineTo(sx,sy);
+  }
+  c.closePath();c.fillStyle="#ffe45c";c.fill();
+  c.strokeStyle="rgba(122,20,8,.9)";c.lineWidth=4;c.lineJoin="round";c.stroke();
+  c.restore();
+  /* 移动双向箭头 + 跳跃弧线 */
+  c.strokeStyle="#fff6e3";c.lineWidth=8;c.lineCap="round";c.lineJoin="round";
+  c.beginPath();c.moveTo(372,636);c.lineTo(538,636);c.stroke();
+  c.beginPath();c.moveTo(398,618);c.lineTo(372,636);c.lineTo(398,654);c.stroke();
+  c.beginPath();c.moveTo(512,618);c.lineTo(538,636);c.lineTo(512,654);c.stroke();
+  c.strokeStyle="rgba(255,210,31,.9)";c.lineWidth=6;c.setLineDash([14,12]);
+  c.beginPath();c.moveTo(330,560);c.quadraticCurveTo(455,300,585,548);c.stroke();
+  c.setLineDash([]);
+ }else{
+  drawStageBG(c,2,1200);drawPlatforms(c,2,1200);
+  shadow(355,576,80);
+  drawChar(c,CHARS[5],355,572,1.34,1,{atk:.85,mood:"normal"});
+  /* 被击飞者：速度线 + 高百分比 + 出界虚线 */
+  c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=6;c.lineCap="round";
+  for(var li=0;li<6;li++){
+   var ly=238+li*34;
+   c.beginPath();c.moveTo(742,ly);c.lineTo(902-(li%3)*36,ly-16);c.stroke();
+  }
+  drawChar(c,CHARS[3],958,330,1.3,-1,{mood:"hurt",tilt:.72,squash:.32});
+  c.textAlign="center";c.textBaseline="middle";
+  c.font="92px 'ZCOOL KuaiLe',sans-serif";
+  c.lineWidth=14;c.strokeStyle="rgba(60,16,4,.92)";c.lineJoin="round";
+  c.strokeText("128%",958,150);c.fillStyle="#ff5d47";c.fillText("128%",958,150);
+  c.strokeStyle="rgba(255,93,71,.9)";c.lineWidth=6;c.setLineDash([18,14]);
+  c.beginPath();c.moveTo(1216,60);c.lineTo(1216,660);c.stroke();c.setLineDash([]);
+  c.strokeStyle="#ff5d47";c.lineWidth=11;c.lineJoin="round";
+  c.beginPath();c.moveTo(1096,318);c.lineTo(1188,318);c.stroke();
+  c.beginPath();c.moveTo(1152,288);c.lineTo(1192,318);c.lineTo(1152,348);c.stroke();
+ }
+ c.restore();
+}
+function renderGuideStep(){
+ var st=GUIDE_STEPS[guideStep];
+ document.getElementById("guideStepLab").textContent=
+  "新手引导 · "+(guideStep+1)+" / 3";
+ document.getElementById("guideTitle").textContent=st.title;
+ document.getElementById("guideText").textContent=st.text;
+ document.getElementById("guideKeys").classList.toggle("on",guideStep===1);
+ document.getElementById("guideNext").textContent=
+  guideStep>=2?"开始游戏":"下一步";
+ Array.prototype.forEach.call(
+  document.getElementById("guideDots").children,function(d,i){
+   d.classList.toggle("on",i===guideStep);
+  });
+ drawGuideArt(guideStep);
+}
+function openGuide(fromUser){
+ if(fromUser){audio();sfx("ui");}
+ guideOpen=true;guideStep=0;renderGuideStep();
+ document.getElementById("guide").classList.add("on");
+ document.getElementById("guideNext").focus();
+}
+function closeGuide(){
+ if(!guideOpen)return;guideOpen=false;guideSeen=true;
+ try{localStorage.setItem("yincha-guide-v1","1");}catch(e){}
+ document.getElementById("guide").classList.remove("on");
+ if(state.screen==="settings")document.getElementById("btnGuideAgain").focus();
+}
+document.getElementById("guideNext").addEventListener("click",function(){
+ sfx("ui");
+ if(guideStep<2){guideStep++;renderGuideStep();}
+ else closeGuide();
+});
+document.getElementById("guideSkip").addEventListener("click",function(){
+ sfx("ui");closeGuide();
+});
+document.getElementById("btnGuideAgain").addEventListener("click",function(){openGuide(true);});
+addEventListener("keydown",function(e){
+ if(guideOpen&&e.key==="Escape"){sfx("ui");closeGuide();}
+});
 document.getElementById("tabP1").addEventListener("click",function(){state.activeTab=1;sfx("ui");refreshSelect();});
 document.getElementById("tabP2").addEventListener("click",function(){state.activeTab=2;sfx("ui");refreshSelect();});
 document.getElementById("btnRandom").addEventListener("click",function(){
@@ -5789,6 +6126,11 @@ function frame(now){
  pressed={};touchPressed={};
 }
 buildSelect();buildStages();refreshSelect();refreshMenuArcade();syncSettingsUI();renderStats();resize();showScreen("menu");
+/* 预载绝技大字书法体，命中瞬间不闪默认字体 */
+if(document.fonts&&document.fonts.load)
+ document.fonts.load("100px 'Ma Shan Zheng'","蟹籽天降水晶牢笼叉烧陨石焦糖火山汤汁海啸豉汁龙卷镬气冲天流心瀑布");
+/* 第一次打开主页弹出新手引导，看过不再弹 */
+if(!guideSeen)openGuide();
 requestAnimationFrame(frame);
 </script>
 </body>
