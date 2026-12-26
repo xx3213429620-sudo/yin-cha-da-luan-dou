@@ -2249,6 +2249,18 @@ var G=null;
 var COMBO_WINDOW=1.25; /* 连击续连窗口（秒），超时断连清零 */
 var COYOTE_TIME=.12; /* 土狼时间：走出平台边缘后 120ms 内按跳仍算地面跳 */
 var JUMP_BUFFER_TIME=.15; /* 跳跃缓冲：落地前 150ms 内按跳，落地立刻起跳（仅跳跃，不做其他预输入） */
+/* 移动手感：按下约 80ms 加速到全速、松开约 100ms 停住（留一点惯性重量感）；
+   转向给额外加速，反向到全速约 90ms，不迟滞；空中控制力为地面一半，
+   可微调落点，但不给满，击飞仍有威胁 */
+var MOVE_ACCEL_TIME=.08;
+var MOVE_STOP_TIME=.10;
+var MOVE_TURN_MUL=1.75;
+var AIR_CONTROL_MUL=.5;
+function approachVel(cur,target,maxDelta){
+ if(cur<target)return Math.min(target,cur+maxDelta);
+ if(cur>target)return Math.max(target,cur-maxDelta);
+ return cur;
+}
 function comboGrade(n){
  if(n>=12)return{tier:4,title:"饮茶宗师",col:"#ffe45c"};
  if(n>=8)return{tier:3,title:"势如破竹",col:"#ff9d16"};
@@ -2267,7 +2279,7 @@ function steamTrail(x,y,n,spread){
 function makeFighter(charIdx,player,x,facing){
  var ch=CHARS[charIdx];
  return {ch:ch,charIdx:charIdx,player:player,x:x,y:300,vx:0,vy:0,facing:facing,
-  percent:0,stocks:3,onGround:false,jumps:2,coyoteT:0,jumpBufT:0,atkT:0,atkCD:0,specCD:0,spinT:0,dashT:0,spinPhase:0,
+  percent:0,stocks:3,onGround:false,jumps:2,coyoteT:0,jumpBufT:0,turnT:0,atkT:0,atkCD:0,specCD:0,spinT:0,dashT:0,spinPhase:0,
   ultKind:null,ultT:0,ultElapsed:0,ultTick:0,ultHits:0,ultPhase:"",ultSteer:0,
   block:false,hitstun:0,invuln:0,hitDone:false,runPhase:0,squash:0,flash:0,
   combo:0,comboT:0,comboPop:0,comboBreakT:0,pctPop:0,ko:0,dmgDealt:0,steamer:false,dead:false,respawnT:0,
@@ -3024,6 +3036,7 @@ function updateZones(dt){
 function updateFighter(f,foe,inp,dt){
  var ch=f.ch;
  f.atkCD=Math.max(0,f.atkCD-dt);f.specCD=Math.max(0,f.specCD-dt);
+ f.turnT=Math.max(0,(f.turnT||0)-dt);
  f.chiliT=Math.max(0,f.chiliT-dt);f.frozenT=Math.max(0,f.frozenT-dt);
  f.cagedT=Math.max(0,f.cagedT-dt);f.poolT=Math.max(0,f.poolT-dt);
  f.atkT=Math.max(0,f.atkT-dt);f.hitstun=Math.max(0,f.hitstun-dt);
@@ -3062,10 +3075,26 @@ function updateFighter(f,foe,inp,dt){
  }else if(f.ultKind&&!stunned){
   updateUlt(f,foe,dt);
  }else if(!stunned&&!f.block&&f.dashT<=0){
-  if(inp.left){f.vx=-speed;f.facing=-1;f.runPhase+=dt*13;}
-  else if(inp.right){f.vx=speed;f.facing=1;f.runPhase+=dt*13;}
-  else if(f.onGround)f.vx*=Math.pow(.0001,dt);
-  else f.vx*=Math.pow(.12,dt);
+  var moveDir=(inp.right?1:0)-(inp.left?1:0);
+  if(moveDir!==0){
+   f.facing=moveDir; /* 朝向立刻响应，速度再按加速度曲线跟上 */
+   if(moveDir*f.vx>speed){
+    /* 同向速度已超过移速（击飞/冲刺带出的惯性）：不硬刹回移速，
+       空中只轻微衰减保留击飞威胁，地面按停步速率滑回移速 */
+    if(f.onGround)f.vx=approachVel(f.vx,moveDir*speed,speed/MOVE_STOP_TIME*dt);
+    else f.vx*=Math.pow(.12,dt);
+   }else{
+    var accel=speed/MOVE_ACCEL_TIME*(f.onGround?1:AIR_CONTROL_MUL);
+    /* 转向加速窗口：正常移速内反向输入时整段转向都加速（地面约 90ms 反向到全速）；
+       被击飞到远超移速时不触发，空中刹车仍只有半档控制力，击飞保持威胁 */
+    if(moveDir*f.vx<0&&Math.abs(f.vx)<=speed*1.05)f.turnT=.14;
+    if(f.turnT>0)accel*=MOVE_TURN_MUL;
+    f.vx=approachVel(f.vx,moveDir*speed,accel*dt);
+   }
+   f.runPhase+=dt*13*Math.min(1,Math.abs(f.vx)/speed);
+  }
+  else if(f.onGround)f.vx=approachVel(f.vx,0,speed/MOVE_STOP_TIME*dt);
+  else f.vx*=Math.pow(.12,dt); /* 空中松手只轻微衰减，保留跳跃惯性 */
  }else if(f.onGround&&f.dashT<=0){
   f.vx*=Math.pow(f.block?.00001:.02,dt);
  }
