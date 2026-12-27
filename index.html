@@ -7230,12 +7230,16 @@ function renderBattle(t){
    drawChar(c,f.ch,f.x,f.y,drawScale,f.facing,pose);c.globalCompositeOperation="source-over";}
   c.globalAlpha=1;
   /* 玩家标记 */
-  c.save();c.textAlign="center";
-  c.fillStyle=["#ffcf1f","#19c2b8","#b388ff"][f.player-1];
-  c.beginPath();var my=f.y-138+Math.sin(t*.006+f.player)*3;
-  c.moveTo(f.x-9,my);c.lineTo(f.x+9,my);c.lineTo(f.x,my+12);c.closePath();c.fill();
-  c.font="900 14px 'Noto Sans SC',sans-serif";
-  c.fillText(f.player===1?"1P":(G.brawl?"CPU"+(f.player-1):"CPU"),f.x,my-6);
+  c.save();c.textAlign="center";c.lineJoin="round";
+  c.fillStyle=["#ffe600","#19c2b8","#b388ff"][f.player-1];
+  c.strokeStyle="rgba(40,16,4,.95)";c.lineWidth=4;
+  c.beginPath();var my=f.y-146+Math.sin(t*.006+f.player)*3;
+  c.moveTo(f.x-13,my);c.lineTo(f.x+13,my);c.lineTo(f.x,my+17);c.closePath();c.fill();c.stroke();
+  c.font="900 25px 'Noto Sans SC',sans-serif";
+  c.lineWidth=7;
+  var markTxt=f.player===1?"1P":(G.brawl?"CPU"+(f.player-1):"CPU");
+  c.strokeText(markTxt,f.x,my-8);
+  c.fillText(markTxt,f.x,my-8);
   c.restore();
  });
  drawUltFx(c,t);
