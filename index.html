@@ -10,8 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* iOS Safari 忽略 user-scalable=no：touch-action:manipulation 禁掉双击缩放（快速连点按钮不放大、不延迟），
-   可滚动面板的 pan-y、触摸按钮/摇杆的 none 优先级更高，不受影响；双指捏合缩放由下方 gesturestart 拦截 */
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+   可滚动面板的 pan-y、触摸按钮/摇杆的 none 优先级更高，不受影响；双指捏合缩放由下方 gesturestart 拦截。
+   长按局部放大镜/长按菜单：全元素禁 callout 与文本选择（长按按钮摇杆不放大、不弹菜单、不选中文字） */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+ -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+img,canvas{-webkit-user-drag:none}
 /* 本页自带深色主题：声明后安卓/微信不再做深色适配提亮深色字（否则深字按钮文字发灰） */
 :root{color-scheme:dark;color-scheme:only dark}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a0b08;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#fff7ea;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -590,14 +593,17 @@ body.joy-mode #touch .cluster.move{width:150px;height:196px}
 }
 </style>
 <script>
-/* 默认禁用缩放（无设置开关）：iOS Safari 忽略 user-scalable=no，
+/* 默认禁用缩放与长按菜单（无设置开关）：iOS Safari 忽略 user-scalable=no，
    双击缩放靠 CSS touch-action:manipulation，双指捏合靠拦截 gesture 事件；
-   只拦缩放手势本身，不拦触摸/点击，摇杆+按钮多指同按不受影响 */
+   长按放大镜/菜单靠 CSS -webkit-touch-callout:none + user-select:none，
+   再全局拦 contextmenu 兜底（长按按钮/摇杆/画布都不弹菜单）；
+   只拦缩放与菜单本身，不拦触摸/点击，摇杆+按钮多指同按不受影响 */
 (function(){
   ["gesturestart","gesturechange","gestureend"].forEach(function(t){
     document.addEventListener(t,function(e){e.preventDefault();},{passive:false});
   });
   document.addEventListener("dblclick",function(e){e.preventDefault();},{passive:false});
+  document.addEventListener("contextmenu",function(e){e.preventDefault();},{passive:false});
 })();
 </script>
 </head>
@@ -711,12 +717,12 @@ body.joy-mode #touch .cluster.move{width:150px;height:196px}
     <div class="howto-grid">
       <div class="box"><h3>键盘操作</h3>
         <div><kbd>A</kbd><kbd>D</kbd> 移动 · <kbd>W</kbd> 跳跃（可二段跳）</div>
-        <div><kbd>S</kbd> 空中速降 · <kbd>F</kbd> 普通攻击</div>
+        <div><kbd>S</kbd> 空中速降（站在浮空平台上按 <kbd>S</kbd> 穿过平台下落，主平台不能穿）· <kbd>F</kbd> 普通攻击</div>
         <div><kbd>G</kbd> 小技能 · <kbd>H</kbd> 绝技（能量满格）· <kbd>Shift</kbd> 格挡</div>
         <div><kbd>Esc</kbd> 暂停</div>
       </div>
       <div class="box"><h3>手机操作</h3>
-        <div>左下角虚拟摇杆拖动移动（推得越远走得越快），斜下或正下速降，斜上只当移动不会跳跃，跳跃是单独按钮；右下角大圆键攻击，跳跃、小技能、格挡绕攻击键弧形排布；绝技键在格挡上方，能量满格时金光亮起，点它释放绝技。喜欢方向键的可以在「设置」里把操作方式切回按键。</div>
+        <div>左下角虚拟摇杆拖动移动（推得越远走得越快），斜下或正下速降（站在浮空平台上往下推，穿过平台落到下面，主平台不能穿），斜上只当移动不会跳跃，跳跃是单独按钮；右下角大圆键攻击，跳跃、小技能、格挡绕攻击键弧形排布；绝技键在格挡上方，能量满格时金光亮起，点它释放绝技。喜欢方向键的可以在「设置」里把操作方式切回按键。</div>
         <div>点右上角「全屏」进入横屏全屏，再点「退出」恢复；横屏游玩体验更佳。</div>
         <div>简单电脑不会格挡；普通与困难电脑会格挡你的攻击并反击，困难概率更高、反应更快，普通低一档。</div>
       </div>
@@ -943,8 +949,8 @@ body.joy-mode #touch .cluster.move{width:150px;height:196px}
     <canvas id="guideCanvas" width="640" height="360" role="img" aria-label="新手引导插图"></canvas>
     <p class="guide-text" id="guideText"></p>
     <div class="guide-keys" id="guideKeys">
-      <div>键盘：<kbd>A</kbd><kbd>D</kbd> 移动 · <kbd>W</kbd> 跳跃（可二段跳）· <kbd>S</kbd> 速降 · <kbd>F</kbd> 攻击 · <kbd>G</kbd> 小技能 · <kbd>H</kbd> 绝技 · <kbd>Shift</kbd> 格挡</div>
-      <div>手机：左下摇杆拖动移动（斜下速降，设置里可切回方向键），右下大圆键攻击，跳跃 / 小技能 / 格挡绕攻击键排布，绝技满格金光亮起</div>
+      <div>键盘：<kbd>A</kbd><kbd>D</kbd> 移动 · <kbd>W</kbd> 跳跃（可二段跳）· <kbd>S</kbd> 速降 / 浮空平台穿台下落 · <kbd>F</kbd> 攻击 · <kbd>G</kbd> 小技能 · <kbd>H</kbd> 绝技 · <kbd>Shift</kbd> 格挡</div>
+      <div>手机：左下摇杆拖动移动（斜下速降，站在浮空平台上往下推穿台下落，设置里可切回方向键），右下大圆键攻击，跳跃 / 小技能 / 格挡绕攻击键排布，绝技满格金光亮起</div>
     </div>
     <div class="guide-dots" id="guideDots"><span class="on"></span><span></span><span></span></div>
     <div class="guide-btns">
@@ -3379,7 +3385,7 @@ function steamTrail(x,y,n,spread){
 function makeFighter(charIdx,player,x,facing){
  var ch=CHARS[charIdx];
  return {ch:ch,charIdx:charIdx,player:player,x:x,y:300,vx:0,vy:0,facing:facing,
-  percent:0,stocks:3,onGround:false,jumps:2,coyoteT:0,jumpBufT:0,turnT:0,atkT:0,atkCD:0,specCD:0,spinT:0,dashT:0,spinPhase:0,
+  percent:0,stocks:3,onGround:false,jumps:2,coyoteT:0,jumpBufT:0,dropT:0,dropPlat:null,downPrev:false,turnT:0,atkT:0,atkCD:0,specCD:0,spinT:0,dashT:0,spinPhase:0,
   ultKind:null,ultT:0,ultElapsed:0,ultTick:0,ultHits:0,ultPhase:"",ultSteer:0,
   block:false,hitstun:0,invuln:0,hitDone:false,runPhase:0,squash:0,flash:0,
   combo:0,comboT:0,comboPop:0,comboBreakT:0,pctPop:0,ko:0,dmgDealt:0,steamer:false,dead:false,respawnT:0,
@@ -4454,6 +4460,9 @@ function updateFighter(f,foe,inp,dt){
  var ch=f.ch;
  f.atkCD=Math.max(0,f.atkCD-dt);f.specCD=Math.max(0,f.specCD-dt);
  f.turnT=Math.max(0,(f.turnT||0)-dt);
+ if(f.dropT>0){f.dropT-=dt;if(f.dropT<=0){f.dropT=0;f.dropPlat=null;}}
+ /* 下推边沿：穿台只认「刚往下推」这一下，速降按住落到浮空台上不会刚落地就穿下去 */
+ var downEdge=!!inp.down&&!f.downPrev;f.downPrev=!!inp.down;
  f.chiliT=Math.max(0,f.chiliT-dt);f.frozenT=Math.max(0,f.frozenT-dt);
  f.cagedT=Math.max(0,f.cagedT-dt);f.poolT=Math.max(0,f.poolT-dt);
  f.atkT=Math.max(0,f.atkT-dt);f.hitstun=Math.max(0,f.hitstun-dt);
@@ -4473,7 +4482,7 @@ function updateFighter(f,foe,inp,dt){
    f.x=G.training?(f.player===1?425:855):640+(f.player-2)*130;
    f.y=G.training?PLATFORMS[state.stage][0].y:150;
    f.vx=0;f.vy=0;f.percent=0;f.invuln=2.2;f.jumps=2;
-   f.coyoteT=0;f.jumpBufT=0;
+   f.coyoteT=0;f.jumpBufT=0;f.dropT=0;f.dropPlat=null;
    f.chiliT=0;f.freezeNext=false;f.frozenT=0;f.chopsticks=0;f.steamer=false;
    f.weapon=0;f.weaponSwing=false;f.egg=false;f.invulnT=0;f.grabbedBy=null;
    f.ultKind=null;f.ultT=0;f.ultPhase="";f.spinT=0;f.dashT=0;
@@ -4557,6 +4566,19 @@ function updateFighter(f,foe,inp,dt){
    burst(f.x,f.y-6,"rgba(255,255,255,.95)",10,2.8);}
   else if(f.player===1)f.jumpBufT=JUMP_BUFFER_TIME; /* 跳已用完：记缓冲，落地立刻起跳 */
  }
+ /* 穿台下落：站在浮空平台上往下推（摇杆下滑 / 速降键 / S），穿过脚下这块台落到下面；
+    主平台不能穿。只忽略脚下这一块（dropPlat），下面叠着的浮空台照常能站。
+    按住下不放只穿一次，落到下一块台想再穿要重新往下推 */
+ if(downEdge&&f.onGround&&!stunned&&!f.block&&!f.ultKind&&!f.ult2&&
+    !f.grabbedBy&&f.dashT<=0&&f.spinT<=0){
+  var dropP=platUnder(f);
+  if(dropP&&!dropP.main){
+   f.dropPlat=dropP;f.dropT=.3;f.onGround=false;f.coyoteT=0;
+   if(f.jumps>1)f.jumps=1; /* 穿台不算跳跃，只剩二段跳 */
+   f.vy=Math.max(f.vy,5.5);f.squash=Math.min(f.squash,-.25);
+   burst(f.x,f.y,"rgba(255,240,210,.65)",5,2);
+  }
+ }
  /* 重力与速降 */
  var grav=.62;
  if(inp.down&&!f.ultKind&&!f.onGround&&f.vy>-2)f.vy=Math.max(f.vy,15.5);
@@ -4577,10 +4599,13 @@ function updateFighter(f,foe,inp,dt){
   var plats=PLATFORMS[state.stage];
   for(var i=0;i<plats.length;i++){
    var p=plats[i];
+   /* 穿台下落中：只跳过脚下穿的那块浮空台，其余平台（含主平台）照常碰撞 */
+   if(f.dropT>0&&p===f.dropPlat)continue;
    /* 叉烧陨石坠落时砸穿目标地面上方的小平台 */
    if(f.ult2&&f.ult2.kind==="meteor"&&f.ult2.phase==="fall"&&p.y<f.ult2.targetY-4)continue;
    if(f.x>p.x-16&&f.x<p.x+p.w+16&&prevY<=p.y+2&&f.y>=p.y){
     f.y=p.y;f.vy=0;f.onGround=true;f.jumps=2;f.coyoteT=0;
+    f.dropT=0;f.dropPlat=null; /* 已落到下面，穿台状态结束 */
     if(f.ult2&&f.ult2.kind==="grab"&&f.ult2.phase==="fall")grabLand(f);
     else if(f.ultKind==="bounce"&&(f.ultPhase==="fall"||f.ultPhase==="leap"))bounceLand(f);
     else if(f.ultKind==="slam"&&f.ultPhase==="slam")slamLand(f,foe);
@@ -4594,9 +4619,9 @@ function updateFighter(f,foe,inp,dt){
    }
   }
  }
- /* 走出平台边缘（非跳跃/被击飞/技能离地）：启动土狼时间 */
+ /* 走出平台边缘（非跳跃/被击飞/技能离地）：启动土狼时间；穿台下落不给土狼 */
  if(wasGround&&!f.onGround&&f.player===1&&!stunned&&!f.ultKind&&!f.ult2&&
-    f.dashT<=0&&f.spinT<=0&&f.vy>=0)f.coyoteT=COYOTE_TIME;
+    f.dashT<=0&&f.spinT<=0&&f.dropT<=0&&f.vy>=0)f.coyoteT=COYOTE_TIME;
  if(f.dashT>0){
   f.dashT-=dt;
   G.particles.push({x:f.x,y:f.y-52,vx:-f.facing*2,vy:0,life:.3,t:0,col:f.ch.theme,r:12});
@@ -4663,7 +4688,7 @@ function updateFighter(f,foe,inp,dt){
  if(f.jumpBufT>0)f.jumpBufT=Math.max(0,f.jumpBufT-dt);
  /* 出界 */
  if(f.x<-265||f.x>W+265||f.y<-300||f.y>H+210){
-  f.coyoteT=0;f.jumpBufT=0;
+  f.coyoteT=0;f.jumpBufT=0;f.dropT=0;f.dropPlat=null;
   /* 抱摔者出界：被抱的人一起带下去（同归于尽） */
   if(f.ult2&&f.ult2.kind==="grab"&&f.ult2.victim&&!f.ult2.victim.dead){
    var gv=f.ult2.victim;
@@ -6530,26 +6555,60 @@ function drawHUD(c){
  c.font="900 34px 'Noto Sans SC',sans-serif";c.textBaseline="middle";
  c.fillText(G.training?"训练场":mm+":"+ss,640,43);
  c.restore();
- var hudCfg=G.fighters.length>=3?
-  [[G.fighters[0],26,"#ffcf1f","玩家 1",false],
-   [G.fighters[1],514,"#19c2b8","电脑 1 · "+DIFF[G.diffKey].label,false],
-   [G.fighters[2],W-26,"#b388ff","电脑 2 · "+DIFF[G.diffKey].label,true]]:
-  [[G.fighters[0],26,"#ffcf1f","玩家 1",false],
-   [G.fighters[1],W-26,"#19c2b8",
+ var hudBase=G.fighters.length>=3?
+  [[G.fighters[0],"#ffcf1f","玩家 1"],
+   [G.fighters[1],"#19c2b8","电脑 1 · "+DIFF[G.diffKey].label],
+   [G.fighters[2],"#b388ff","电脑 2 · "+DIFF[G.diffKey].label]]:
+  [[G.fighters[0],"#ffcf1f","玩家 1"],
+   [G.fighters[1],"#19c2b8",
     state.mode==="arcade"?("第 "+state.arcadeLevel+" 关 · "+DIFF[G.diffKey].label)
-                         :(G.training?"木桩 · 训练场":("电脑 · "+DIFF[G.diffKey].label)),true]];
+                         :(G.training?"木桩 · 训练场":("电脑 · "+DIFF[G.diffKey].label))]];
+ /* 横屏：HUD 底部居中平铺（两人/三人一排），避开左摇杆与右按钮区不被遮挡；
+    竖屏保持原样（左下/中下/右下）。横屏先按画布正中排，放不进左右控件
+    之间的空档时才等比缩小整组并贴进空档（小屏三人混战），面板内部版式不变 */
+ var hudLand=view.cw>view.ch,hudScale=1,hudXs=null;
+ if(hudLand){
+  var hudN=hudBase.length,hudGap=16,hudTotal=hudN*252+(hudN-1)*hudGap;
+  var hudS=Math.min(view.cw/W,view.ch/H),hudOx=(view.cw-W*hudS)/2;
+  var safeL=26,safeR=W-26; /* 无触屏控件（桌面）时空档就是整幅画布 */
+  if(("ontouchstart" in window)||navigator.maxTouchPoints>0){
+   /* 控件尺寸与 CSS 对应：矮横屏（手机）一档，大屏一档；摇杆/按键两种操作方式宽度不同 */
+   var hudSmall=view.ch<=540;
+   var hudJoy=document.body.classList.contains("joy-mode");
+   var moveEdge=(hudSmall?12:16)+(hudJoy?(hudSmall?128:150):(hudSmall?146:172));
+   var actEdge=view.cw-(hudSmall?12:16)-(hudSmall?198:232);
+   safeL=(moveEdge+10-hudOx)/hudS;
+   safeR=(actEdge-10-hudOx)/hudS;
+  }
+  if(safeR-safeL<hudTotal)hudScale=Math.max(.5,(safeR-safeL)/hudTotal);
+  var hudStart=Math.max(safeL,Math.min(safeR-hudTotal*hudScale,(W-hudTotal*hudScale)/2));
+  hudXs=hudBase.map(function(b,i){return hudStart+i*(252+hudGap)*hudScale;});
+ }
+ var hudCfg=hudBase.map(function(b,i){
+  if(hudLand)return [b[0],hudXs[i],b[1],b[2],false];
+  var px=hudBase.length>=3?[26,514,W-26]:[26,W-26];
+  return [b[0],px[i],b[1],b[2],i===hudBase.length-1];
+ });
  hudCfg.forEach(function(cfg){
   var f=cfg[0],x=cfg[1],col=cfg[2],right=cfg[4];
   if(f.stocks<=0&&!G.training)c.globalAlpha=.45; /* 已淘汰变灰 */
   c.save();
   c.translate(x,H-24);
+  if(hudScale!==1)c.scale(hudScale,hudScale); /* 小屏横屏三人时整组等比缩小，底边对齐不变 */
   c.fillStyle="rgba(20,8,4,.66)";rr(c,right?-252:0,-122,252,122,16);c.fill();
   c.strokeStyle=col;c.lineWidth=2.6;rr(c,right?-252:0,-122,252,122,16);c.stroke();
   drawChar(c,f.ch,right?-206:46,-24,.6,1,{mood:"normal"});
   c.textAlign=right?"right":"left";c.textBaseline="alphabetic";
   var tx=right?-16:92;
-  c.fillStyle=col;c.font="900 15px 'Noto Sans SC',sans-serif";
-  c.fillText(cfg[3]+" · "+f.ch.name,tx,-96);
+  /* 长标签（如「电脑 2 · 普通 · 撒尿牛丸」）自动收字号，不贴边溢出面板 */
+  var hudLabel=cfg[3]+" · "+f.ch.name,hudFs=15;
+  c.fillStyle=col;c.font="900 "+hudFs+"px 'Noto Sans SC',sans-serif";
+  var hudLw=c.measureText(hudLabel).width,hudMaxW=right?220:150;
+  if(hudLw>hudMaxW){
+   hudFs=Math.max(11,Math.floor(15*hudMaxW/hudLw));
+   c.font="900 "+hudFs+"px 'Noto Sans SC',sans-serif";
+  }
+  c.fillText(hudLabel,tx,-96);
   c.fillStyle=f.pctPop>.55?"#ffffff":pctColor(f.percent);
   c.font="900 "+Math.round(44*(1+f.pctPop*.32))+"px 'Noto Sans SC',sans-serif";
   c.fillText(Math.floor(f.percent)+"%",tx,-54);
