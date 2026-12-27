@@ -294,7 +294,8 @@ kbd{display:inline-block;background:#fff6e3;color:#3a1503;border-radius:6px;padd
 /* ---------- 战斗 UI ---------- */
 #pauseBtn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:46px;height:46px;border-radius:50%;background:rgba(20,8,4,.55);font-size:18px;z-index:8;border:1px solid rgba(255,210,31,.4);display:none}
 /* 触屏操作：左下方向三角区 + 右下动作弧形区（攻击大圆为主键） */
-#touch{position:absolute;inset:0;z-index:7;display:none;pointer-events:none}
+/* UI透明度（设置滑杆）：整层 opacity，绝技未满压暗等相对状态自动叠加保留 */
+#touch{position:absolute;inset:0;z-index:7;display:none;pointer-events:none;opacity:var(--touch-ui-opacity,1)}
 #touch .cluster{position:absolute;pointer-events:none}
 #touch .cluster.move{left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:172px;height:158px}
 #touch .cluster.act{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:232px;height:196px}
@@ -799,6 +800,11 @@ body.joy-mode #touch .cluster.move{width:150px;height:196px}
       <button class="set-toggle on" id="setControl" aria-pressed="true">摇杆</button>
     </div>
     <div class="set-row">
+      <div class="set-lab"><b>UI透明度</b><span>触摸摇杆与按钮，越小越透明</span></div>
+      <input type="range" id="setUiOpacity" min="20" max="100" step="1" value="100" aria-label="UI透明度">
+      <div class="set-val" id="setUiOpacityVal">100%</div>
+    </div>
+    <div class="set-row">
       <div class="set-lab"><b>新手引导</b><span>三步图文：选角选场、操作、击飞规则</span></div>
       <button class="set-toggle" id="btnGuideAgain">重看</button>
     </div>
@@ -1051,8 +1057,8 @@ var DIFF={
 };
 var state={screen:"menu",mode:"quick",diff:"normal",selP1:0,selP2:1,selP3:2,brawl:false,activeTab:1,stage:0,
  arcadeLevel:1,arcadePendingLevel:1,arcadeFresh:false};
-/* 设置：音量 / 震屏 / 绝技特写，本地保存 */
-var settings={volume:80,shake:true,cutin:true,control:"joy"};
+/* 设置：音量 / 震屏 / 绝技特写 / 操作方式 / UI透明度，本地保存 */
+var settings={volume:80,shake:true,cutin:true,control:"joy",uiOpacity:100};
 try{
  var savedSettings=JSON.parse(localStorage.getItem("yincha-settings-v1")||"null");
  if(savedSettings){
@@ -1061,10 +1067,16 @@ try{
   if(typeof savedSettings.shake==="boolean")settings.shake=savedSettings.shake;
   if(typeof savedSettings.cutin==="boolean")settings.cutin=savedSettings.cutin;
   if(savedSettings.control==="joy"||savedSettings.control==="btn")settings.control=savedSettings.control;
+  if(typeof savedSettings.uiOpacity==="number")
+   settings.uiOpacity=Math.max(20,Math.min(100,Math.round(savedSettings.uiOpacity)));
  }
 }catch(e){}
 function persistSettings(){
  try{localStorage.setItem("yincha-settings-v1",JSON.stringify(settings));}catch(e){}
+}
+/* UI透明度：只作用于触摸摇杆+按钮整层（#touch），HUD 与暂停键不受影响 */
+function applyTouchOpacity(){
+ document.documentElement.style.setProperty("--touch-ui-opacity",String(settings.uiOpacity/100));
 }
 /* 闯关：8 关各一位守关者（按强度排，凤爪压轴），场地轮换，难度逐关递增 */
 var ARCADE=[
@@ -7679,6 +7691,9 @@ function syncSettingsUI(){
  var vol=document.getElementById("setVolume");
  vol.value=settings.volume;
  document.getElementById("setVolumeVal").textContent=settings.volume+"%";
+ document.getElementById("setUiOpacity").value=settings.uiOpacity;
+ document.getElementById("setUiOpacityVal").textContent=settings.uiOpacity+"%";
+ applyTouchOpacity();
  var sh=document.getElementById("setShake"),cu=document.getElementById("setCutin"),
      ct=document.getElementById("setControl");
  ct.textContent=settings.control==="joy"?"摇杆":"按键";
@@ -7707,6 +7722,12 @@ document.getElementById("setVolume").addEventListener("input",function(){
  audio();applyVolume();bgmApplyVol();syncMuteIcon();persistSettings();
 });
 document.getElementById("setVolume").addEventListener("change",function(){sfx("ui");});
+document.getElementById("setUiOpacity").addEventListener("input",function(){
+ settings.uiOpacity=Math.max(20,Math.min(100,Math.round(+this.value||100)));
+ document.getElementById("setUiOpacityVal").textContent=settings.uiOpacity+"%";
+ applyTouchOpacity();persistSettings();
+});
+document.getElementById("setUiOpacity").addEventListener("change",function(){sfx("ui");});
 document.getElementById("setShake").addEventListener("click",function(){
  settings.shake=!settings.shake;persistSettings();syncSettingsUI();sfx("ui");
 });
