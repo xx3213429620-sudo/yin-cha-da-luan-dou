@@ -2,19 +2,21 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>饮茶大乱斗</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* iOS Safari 忽略 user-scalable=no：touch-action:manipulation 禁掉双击缩放（快速连点按钮不放大、不延迟），
+   可滚动面板的 pan-y、触摸按钮/摇杆的 none 优先级更高，不受影响；双指捏合缩放由下方 gesturestart 拦截 */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* 本页自带深色主题：声明后安卓/微信不再做深色适配提亮深色字（否则深字按钮文字发灰） */
 :root{color-scheme:dark;color-scheme:only dark}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a0b08;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#fff7ea;user-select:none;-webkit-user-select:none;touch-action:none}
 #wrap{position:fixed;inset:0}
-#game{position:absolute;inset:0;width:100%;height:100%;display:block}
+#game{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;z-index:5}
 .screen.on{display:flex}
 button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:none;min-height:2.4rem}
@@ -587,6 +589,17 @@ body.joy-mode #touch .cluster.move{width:150px;height:196px}
   .mode-row .mbtn.primary .t{font-size:clamp(16px,1.8vw,20px)}
 }
 </style>
+<script>
+/* 默认禁用缩放（无设置开关）：iOS Safari 忽略 user-scalable=no，
+   双击缩放靠 CSS touch-action:manipulation，双指捏合靠拦截 gesture 事件；
+   只拦缩放手势本身，不拦触摸/点击，摇杆+按钮多指同按不受影响 */
+(function(){
+  ["gesturestart","gesturechange","gestureend"].forEach(function(t){
+    document.addEventListener(t,function(e){e.preventDefault();},{passive:false});
+  });
+  document.addEventListener("dblclick",function(e){e.preventDefault();},{passive:false});
+})();
+</script>
 </head>
 <body>
 <div id="wrap">
